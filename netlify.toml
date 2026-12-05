@@ -1,0 +1,38 @@
+# Netlify: React frontend shu yerdan beriladi, /api/* esa backendga (Render) proksi qilinadi.
+# Brauzer uchun bitta domen (https://<sayt>.netlify.app) — cookie, SameSite va CSRF/Origin tekshiruvi
+# lokal muhitdagidek ishlaydi. Yo'riqnoma: docs/06-deploy.md
+
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 1) API -> backend. ⚠️ Manzilni o'z backendingiz manziliga almashtiring.
+#    signed: Netlify har bir so'rovga NETLIFY_PROXY_SECRET bilan imzolangan x-nf-sign sarlavhasini qo'shadi;
+#    backend imzosiz so'rovlarni rad etadi (to'g'ridan-to'g'ri murojaat va soxta IP'ga qarshi).
+[[redirects]]
+  from = "/api/*"
+  to = "https://it-helpdesk-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+  signed = "NETLIFY_PROXY_SECRET"
+
+# 2) React Router (SPA): boshqa barcha yo'llar index.html ga
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Statik fayllar uchun xavfsizlik sarlavhalari (backend bilan bir xil siyosat)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000"

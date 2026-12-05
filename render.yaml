@@ -1,0 +1,37 @@
+# Render Blueprint: Python FastAPI backend. Yo'riqnoma: docs/06-deploy.md
+# Render -> New -> Blueprint -> shu repozitoriy. "sync: false" qiymatlarni Render so'raydi (repoga yozilmaydi).
+services:
+  - type: web
+    name: it-helpdesk-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # seed idempotent: rollar va demo foydalanuvchilar mavjud bo'lmasa yaratiladi
+    startCommand: python -m app.seed && uvicorn app.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: APP_SECRET
+        generateValue: true
+      - key: BASE_URL              # https://<sayt>.netlify.app
+        sync: false
+      - key: NETLIFY_PROXY_SECRET  # Netlify'dagi bilan bir xil
+        sync: false
+      - key: SEED_DEMO_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
