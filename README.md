@@ -64,7 +64,7 @@ API hujjati (Swagger): http://localhost:8000/api/docs
 
 ```powershell
 cd backend
-.venv\Scripts\python -m pytest -v      # 120 ta test: T1–T12, A1–A10, D1–D2, deny-by-default
+.venv\Scripts\python -m pytest -v      # 124 ta test: T1–T12, A1–A10, D1–D2, deny-by-default, Netlify proksi
 ```
 
 ### Demo foydalanuvchilar
@@ -125,6 +125,7 @@ Parol — `.env` dagi `SEED_DEMO_PASSWORD`. Yangi hisob ochish uchun kirish sahi
 * [docs/03-db-sxema.md](docs/03-db-sxema.md) — ER diagramma
 * [docs/04-xavfsizlik-testlari.md](docs/04-xavfsizlik-testlari.md) — T1–T12 natijalari, qo‘lda takrorlash, tuzatishlar
 * [docs/05-nazorat-savollari.md](docs/05-nazorat-savollari.md) — nazorat savollariga javoblar
+* [docs/06-deploy.md](docs/06-deploy.md) — internetga joylash: Netlify (frontend) + Render (backend)
 * [docs/test-natijalari.txt](docs/test-natijalari.txt) — `pytest -v` chiqishi
 
 ## Loyiha tuzilmasi
