@@ -1,5 +1,10 @@
-# Bog'liqliklar
+# Bog'liqliklar va build natijalari
 node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # Maxfiy sozlamalar (D2): client_secret, kalitlar faqat .env da
 .env
@@ -10,10 +15,15 @@ node_modules/
 data/
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 *.log
 
 # IDE / OS
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 .DS_Store
 Thumbs.db
