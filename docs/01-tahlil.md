@@ -30,7 +30,7 @@ Har bir ro‘yxatdan o‘tgan (parol yoki Google orqali) foydalanuvchi avtomatik
 
 ## 1.3. Ruxsatlar (permissions)
 
-Ruxsatlar `resurs:amal[:doira]` ko‘rinishida nomlanadi va `src/db/rbac-seed.js` faylida yagona manba sifatida saqlanadi; ilova ishga tushganda bazaga (`roles`, `permissions`, `role_permissions`) sinxronlanadi.
+Ruxsatlar `resurs:amal[:doira]` ko‘rinishida nomlanadi va `backend/app/db/rbac_seed.py` faylida yagona manba sifatida saqlanadi; ilova ishga tushganda bazaga (`roles`, `permissions`, `role_permissions`) sinxronlanadi.
 
 | Ruxsat | Ma’nosi |
 |---|---|
@@ -105,7 +105,7 @@ close(s, t) = has_perm(s, "ticket:close")
 
 Ya’ni: **texnik (yoki katta texnik) faqat o‘ziga biriktirilgan va hali yopilmagan tiketni yopadi.** Katta texnik ham bu qoidadan istisno emas — u tiketni avval o‘ziga biriktirishi kerak (bu harakat auditga yoziladi).
 
-Amalga oshirilishi: `src/authz/policies.js` → `canCloseTicket()`; marshrut: `POST /tickets/:id/close` (`src/routes/tickets.js`). Tekshiruv va yozuv o‘rtasidagi poyga holatiga (TOCTOU) qarshi SQL’ning o‘zida ham shart bor:
+Amalga oshirilishi: `backend/app/authz/policies.py` → `can_close_ticket()`; marshrut: `POST /api/tickets/{id}/close` (`backend/app/routers/tickets.py`). Tekshiruv va yozuv o‘rtasidagi poyga holatiga (TOCTOU) qarshi SQL’ning o‘zida ham shart bor:
 
 ```sql
 UPDATE tickets SET status = 'closed', ...
@@ -139,7 +139,7 @@ impersonate(a, u) = has_perm(a, "admin:impersonate")
 Impersonation davomida:
 
 * **samarali foydalanuvchi** = `u` — ruxsatlar faqat `u` niki, admin huquqlari ishlamaydi;
-* sahifa yuqorisida sariq **banner** ko‘rsatiladi (`src/views/partials/header.ejs`);
+* sahifa yuqorisida sariq **banner** ko‘rsatiladi (`frontend/src/Layout.jsx` → `ImpersonationBanner`);
 * har bir audit yozuvida `user_id = u.id` va `impersonator_id = a.id` — **ikkala ID**;
 * izohlar ham `impersonator_id` bilan saqlanadi va UI’da “admin X tomonidan” deb ko‘rsatiladi;
 * parol, 2FA, Google bog‘lash va sessiyalarni o‘zgartirish taqiqlangan;

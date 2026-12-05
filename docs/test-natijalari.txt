@@ -1,180 +1,136 @@
-npm test natijasi — 2026-12-05 21:59, Node v24.13.0
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Desktop\it-helpdesk\backend\.venv\Scripts\python.exe
+rootdir: C:\Users\user\Desktop\it-helpdesk\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 120 items
 
+tests/test_auth.py::TestRegistration::test_kuchsiz_parollar_rad[Qisqa1!] PASSED [  0%]
+tests/test_auth.py::TestRegistration::test_kuchsiz_parollar_rad[password123] PASSED [  1%]
+tests/test_auth.py::TestRegistration::test_kuchsiz_parollar_rad[Qwertyuiop] PASSED [  2%]
+tests/test_auth.py::TestRegistration::test_kuchsiz_parollar_rad[1234567890] PASSED [  3%]
+tests/test_auth.py::TestRegistration::test_kuchsiz_parollar_rad[Password2024!] PASSED [  4%]
+tests/test_auth.py::TestRegistration::test_bcrypt_12_va_email_tasdiqlash PASSED [  5%]
+tests/test_auth.py::TestRegistration::test_mavjud_email_bir_xil_javob PASSED [  5%]
+tests/test_auth.py::TestTotp::test_yoqish PASSED                         [  6%]
+tests/test_auth.py::TestTotp::test_totpsiz_kirish_yoq PASSED             [  7%]
+tests/test_auth.py::TestTotp::test_zaxira_kod_bir_marta PASSED           [  8%]
+tests/test_auth.py::TestTotp::test_5_xato_kod_bloklaydi PASSED           [  9%]
+tests/test_auth.py::TestPasswordReset::test_oshkor_qilmaydi PASSED       [ 10%]
+tests/test_auth.py::TestPasswordReset::test_bir_martalik_va_sessiyalar_bekor PASSED [ 10%]
+tests/test_auth.py::TestPasswordReset::test_15_daqiqadan_keyin_yaroqsiz PASSED [ 11%]
+tests/test_auth.py::TestAccountLinking::test_tasdiqlangan_akkaunt_parol_soraladi PASSED [ 12%]
+tests/test_auth.py::TestAccountLinking::test_email_verified_false PASSED [ 13%]
+tests/test_auth.py::TestAccountLinking::test_pre_account_takeover PASSED [ 14%]
+tests/test_auth.py::TestAccountLinking::test_yangi_google_foydalanuvchi PASSED [ 15%]
+tests/test_auth.py::TestAudit::test_maxfiy_malumot_yoq_va_zanjir PASSED  [ 15%]
+tests/test_auth.py::TestAudit::test_trigger_taqiqlaydi PASSED            [ 16%]
+tests/test_auth.py::TestAudit::test_zanjir_buzilishni_aniqlaydi PASSED   [ 17%]
+tests/test_routes.py::test_marshrutlar_topildi PASSED                    [ 18%]
+tests/test_routes.py::test_har_bir_himoyalangan_marshrutda_authz_bor PASSED [ 19%]
+tests/test_routes.py::test_autentifikatsiyasiz_401 PASSED                [ 20%]
+tests/test_routes.py::test_nomalum_api_yol_401 PASSED                    [ 20%]
+tests/test_security.py::TestT1Idor::test_boshqa_foydalanuvchi_tiketi_403_va_audit PASSED [ 21%]
+tests/test_security.py::TestT1Idor::test_ozi_tiketi_200 PASSED           [ 22%]
+tests/test_security.py::TestT1Idor::test_royxatda_faqat_ruxsat_etilganlar PASSED [ 23%]
+tests/test_security.py::TestT1Idor::test_boshqa_tiketga_izoh_403 PASSED  [ 24%]
+tests/test_security.py::TestT2Vertical::test_admin_get_403[/api/admin/users] PASSED [ 25%]
+tests/test_security.py::TestT2Vertical::test_admin_get_403[/api/admin/users/1] PASSED [ 25%]
+tests/test_security.py::TestT2Vertical::test_admin_get_403[/api/admin/sessions] PASSED [ 26%]
+tests/test_security.py::TestT2Vertical::test_admin_get_403[/api/admin/audit] PASSED [ 27%]
+tests/test_security.py::TestT2Vertical::test_admin_get_403[/api/admin/impersonation-info] PASSED [ 28%]
+tests/test_security.py::TestT2Vertical::test_ozini_admin_qilish_403_va_audit PASSED [ 29%]
+tests/test_security.py::TestT2Vertical::test_texnik_biriktira_olmaydi PASSED [ 30%]
+tests/test_security.py::TestT2Vertical::test_admin_ozi_rolini_ozgartira_olmaydi PASSED [ 30%]
+tests/test_security.py::TestT3Horizontal::test_boshqa_tiketni_tahrirlash_403 PASSED [ 31%]
+tests/test_security.py::TestT3Horizontal::test_boshqa_tiketni_bekor_qilish_403 PASSED [ 32%]
+tests/test_security.py::TestT3Horizontal::test_tech2_tech1_tiketini_kora_olmaydi PASSED [ 33%]
+tests/test_security.py::TestT3Horizontal::test_boshqa_foydalanuvchi_sessiyasi_403 PASSED [ 34%]
+tests/test_security.py::TestT4MassAssignment::test_profilga_role_admin PASSED [ 35%]
+tests/test_security.py::TestT4MassAssignment::test_tiket_yaratishda_status_assignee PASSED [ 35%]
+tests/test_security.py::TestT5BruteForce::test_10_xato_parol PASSED      [ 36%]
+tests/test_security.py::TestT5BruteForce::test_mavjud_bolmagan_email_ham_bloklanadi PASSED [ 37%]
+tests/test_security.py::TestT6SessionFixation::test_id_ozgaradi_eski_id_ishlamaydi PASSED [ 38%]
+tests/test_security.py::TestT6SessionFixation::test_cookie_atributlari PASSED [ 39%]
+tests/test_security.py::TestT7Logout::test_eski_cookie_401 PASSED        [ 40%]
+tests/test_security.py::TestT7Logout::test_barcha_qurilmalardan_chiqish PASSED [ 40%]
+tests/test_security.py::TestT7Logout::test_idle_muddat PASSED            [ 41%]
+tests/test_security.py::TestT7Logout::test_absolyut_muddat PASSED        [ 42%]
+tests/test_security.py::TestT8OAuthState::test_auth_sorovi_parametrlari PASSED [ 43%]
+tests/test_security.py::TestT8OAuthState::test_statesiz_callback PASSED  [ 44%]
+tests/test_security.py::TestT8OAuthState::test_boshqa_state PASSED       [ 45%]
+tests/test_security.py::TestT8OAuthState::test_hujumchi_state_i PASSED   [ 45%]
+tests/test_security.py::TestT8OAuthState::test_togri_oqim_va_state_bir_martalik PASSED [ 46%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[imzosi_buzilgan] PASSED [ 47%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[boshqa_kalit] PASSED [ 48%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[aud_boshqa] PASSED [ 49%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[iss_boshqa] PASSED [ 50%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[exp_otgan] PASSED [ 50%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[nonce_mos_emas] PASSED [ 51%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[email_verified_false] PASSED [ 52%]
+tests/test_security.py::test_t9_soxta_id_token_rad_etiladi[alg_none] PASSED [ 53%]
+tests/test_security.py::test_t10_open_redirect[https://evil.com] PASSED  [ 54%]
+tests/test_security.py::test_t10_open_redirect[//evil.com] PASSED        [ 55%]
+tests/test_security.py::test_t10_open_redirect[/\\evil.com] PASSED       [ 55%]
+tests/test_security.py::test_t10_open_redirect[http:evil.com] PASSED     [ 56%]
+tests/test_security.py::test_t10_open_redirect[javascript:alert(1)] PASSED [ 57%]
+tests/test_security.py::test_t10_open_redirect[/%2F%2Fevil.com] PASSED   [ 58%]
+tests/test_security.py::test_t10_open_redirect[ https://evil.com] PASSED [ 59%]
+tests/test_security.py::test_t10_open_redirect[/login] PASSED            [ 60%]
+tests/test_security.py::test_t10_ichki_manzil_qabul PASSED               [ 60%]
+tests/test_security.py::test_t10_redirect_uri_sorovdan_olinmaydi PASSED  [ 61%]
+tests/test_security.py::TestT11Csrf::test_tokensiz_rol_ozgartirish PASSED [ 62%]
+tests/test_security.py::TestT11Csrf::test_boshqa_origin PASSED           [ 63%]
+tests/test_security.py::TestT11Csrf::test_notogri_va_togri_token PASSED  [ 64%]
+tests/test_security.py::TestT11Csrf::test_login_ham_himoyalangan PASSED  [ 65%]
+tests/test_security.py::TestT12Abac::test_tech2_tech1_tiketini_yopa_olmaydi PASSED [ 65%]
+tests/test_security.py::TestT12Abac::test_katta_texnik_ham_biriktirilmaganni_yopa_olmaydi PASSED [ 66%]
+tests/test_security.py::TestT12Abac::test_assignee_id_qoshib_aylanib_otish PASSED [ 67%]
+tests/test_security.py::TestT12Abac::test_biriktirilmaganni_hech_kim_yopa_olmaydi PASSED [ 68%]
+tests/test_security.py::TestT12Abac::test_ijobiy_holat PASSED            [ 69%]
+tests/test_security.py::TestT12Abac::test_qayta_biriktirilgandan_keyin PASSED [ 70%]
+tests/test_security.py::TestT12Abac::test_oddiy_foydalanuvchiga_biriktirib_bolmaydi PASSED [ 70%]
+tests/test_security.py::TestT12Impersonation::test_toliq_oqim PASSED     [ 71%]
+tests/test_security.py::TestT12Impersonation::test_parolsiz_boshlanmaydi PASSED [ 72%]
+tests/test_security.py::TestT12Impersonation::test_boshqa_admin_nomidan_taqiqlangan PASSED [ 73%]
+tests/test_security.py::TestT12Impersonation::test_oddiy_foydalanuvchi_boshlay_olmaydi PASSED [ 74%]
+tests/test_security.py::TestT12Impersonation::test_30_daqiqadan_keyin_tugaydi PASSED [ 75%]
+tests/test_unit.py::TestTotp::test_rfc4226_vektorlari PASSED             [ 75%]
+tests/test_unit.py::TestTotp::test_rfc6238_vektorlari PASSED             [ 76%]
+tests/test_unit.py::TestTotp::test_oyna_va_replay PASSED                 [ 77%]
+tests/test_unit.py::TestTotp::test_base32_va_zaxira_kodlar PASSED        [ 78%]
+tests/test_unit.py::TestPassword::test_bcrypt_12 PASSED                  [ 79%]
+tests/test_unit.py::TestPassword::test_siyosat PASSED                    [ 80%]
+tests/test_unit.py::test_safe_next[/tickets/5-/tickets/5] PASSED         [ 80%]
+tests/test_unit.py::test_safe_next[/tickets?view=mine-/tickets?view=mine] PASSED [ 81%]
+tests/test_unit.py::test_safe_next[https://evil.com-/dashboard] PASSED   [ 82%]
+tests/test_unit.py::test_safe_next[//evil.com-/dashboard] PASSED         [ 83%]
+tests/test_unit.py::test_safe_next[/\\evil.com-/dashboard] PASSED        [ 84%]
+tests/test_unit.py::test_safe_next[/tickets/../../evil-/dashboard] PASSED [ 85%]
+tests/test_unit.py::test_safe_next[javascript:alert(1)-/dashboard] PASSED [ 85%]
+tests/test_unit.py::test_safe_next[/logout-/dashboard] PASSED            [ 86%]
+tests/test_unit.py::test_safe_next[-/dashboard] PASSED                   [ 87%]
+tests/test_unit.py::test_redact PASSED                                   [ 88%]
+tests/test_unit.py::test_pkce PASSED                                     [ 89%]
+tests/test_unit.py::test_aes_gcm PASSED                                  [ 90%]
+tests/test_unit.py::test_id_token_yaroqli PASSED                         [ 90%]
+tests/test_unit.py::test_id_token_rad_etiladi[alg_not_allowed] PASSED    [ 91%]
+tests/test_unit.py::test_id_token_rad_etiladi[unknown_kid] PASSED        [ 92%]
+tests/test_unit.py::test_id_token_rad_etiladi[bad_iss] PASSED            [ 93%]
+tests/test_unit.py::test_id_token_rad_etiladi[bad_aud] PASSED            [ 94%]
+tests/test_unit.py::test_id_token_rad_etiladi[bad_azp] PASSED            [ 95%]
+tests/test_unit.py::test_id_token_rad_etiladi[expired] PASSED            [ 95%]
+tests/test_unit.py::test_id_token_rad_etiladi[iat_in_future] PASSED      [ 96%]
+tests/test_unit.py::test_id_token_rad_etiladi[bad_nonce] PASSED          [ 97%]
+tests/test_unit.py::test_id_token_rad_etiladi[email_not_verified] PASSED [ 98%]
+tests/test_unit.py::test_id_token_rad_etiladi[malformed] PASSED          [ 99%]
+tests/test_unit.py::test_id_token_rad_etiladi[bad_signature] PASSED      [100%]
 
-> it-helpdesk-auth@1.0.0 test
-> node --disable-warning=ExperimentalWarning --test --test-concurrency=1 "test/*.test.js"
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\user\Desktop\it-helpdesk\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
 
-▶ A1–A3: ro'yxatdan o'tish, bcrypt, parol siyosati
-  ✔ qisqa va keng tarqalgan parollar rad etiladi (92.2566ms)
-  ✔ parol bcrypt cost=12 bilan saqlanadi, ochiq holda emas; email tasdiqlanmaguncha kirish yo'q (744.857ms)
-  ✔ mavjud email bilan ro'yxatdan o'tish bir xil javob beradi (enumeration yo'q) (9.4446ms)
-✔ A1–A3: ro'yxatdan o'tish, bcrypt, parol siyosati (920.5116ms)
-▶ A9: TOTP 2FA va zaxira kodlar
-  ✔ 2FA yoqiladi: sir shifrlangan holda saqlanadi, 10 ta zaxira kod beriladi (45.3033ms)
-  ✔ parol to'g'ri bo'lsa ham TOTP'siz kirish yo'q; TOTP bilan kiriladi (31.5282ms)
-  ✔ zaxira kod bir marta ishlaydi (31.1405ms)
-  ✔ 5 ta noto'g'ri 2FA kodidan keyin akkaunt bloklanadi (46.3663ms)
-✔ A9: TOTP 2FA va zaxira kodlar (161.4466ms)
-▶ A10: parolni tiklash
-  ✔ javob email mavjudligini oshkor qilmaydi (14.2373ms)
-  ✔ token bir martalik; bazada xeshi saqlanadi; barcha sessiyalar bekor qilinadi (515.3349ms)
-  ✔ 15 daqiqadan keyin token yaroqsiz (12.7055ms)
-✔ A10: parolni tiklash (547.1349ms)
-▶ A7: Google va parol akkauntlarini xavfsiz bog'lash
-  ✔ tasdiqlangan mahalliy akkaunt bilan bir xil email: avtomatik bog'lanmaydi, parol so'raladi (29.8552ms)
-  ✔ Google email_verified=false bo'lsa — bog'lash ham, kirish ham rad etiladi (6.9895ms)
-  ✔ tasdiqlanmagan mahalliy akkaunt (pre-account takeover): parol olib tashlanadi, Google egasiga beriladi (493.3544ms)
-  ✔ yangi Google foydalanuvchisi "user" roli bilan yaratiladi (6.6889ms)
-✔ A7: Google va parol akkauntlarini xavfsiz bog'lash (542.8146ms)
-▶ D1–D2: audit jurnali
-  ✔ jurnalda parol/token yozilmaydi va xesh-zanjir buzilmagan (15.6495ms)
-  ✔ audit yozuvini o'zgartirish/o'chirish trigger bilan taqiqlangan (0.4961ms)
-  ✔ triggerni chetlab o'zgartirilgan yozuv zanjir tekshiruvida aniqlanadi (0.2141ms)
-✔ D1–D2: audit jurnali (21.499ms)
-▶ C2: barcha marshrutlar himoyalangan (deny by default)
-  ✔ marshrutlar topildi (0.547ms)
-  ✔ ommaviy bo'lmagan har bir marshrutda avtorizatsiya middleware bor (0.8439ms)
-  ✔ autentifikatsiyasiz barcha himoyalangan GET marshrutlar 401 qaytaradi (79.4821ms)
-  ✔ noma'lum yo'l autentifikatsiyasiz 401 (ochiq 404 emas) (4.6827ms)
-✔ C2: barcha marshrutlar himoyalangan (deny by default) (151.69ms)
-▶ T1 — IDOR: boshqa foydalanuvchi tiketini id orqali ochish
-  ✔ user2 user1 ning #1 tiketini ocha olmaydi (403) va audit yoziladi (77.9121ms)
-  ✔ user2 o'z tiketini (#3) ochadi (200) (29.9228ms)
-  ✔ ro'yxatda faqat ruxsat etilgan tiketlar chiqadi (14.3443ms)
-  ✔ user2 user1 tiketiga izoh yoza olmaydi (403) (19.1706ms)
-✔ T1 — IDOR: boshqa foydalanuvchi tiketini id orqali ochish (215.588ms)
-▶ T2 — Vertikal huquq oshirish: oddiy foydalanuvchi admin endpointiga
-  ✔ GET /admin/users -> 403 (12.4874ms)
-  ✔ GET /admin/users/1 -> 403 (10.4626ms)
-  ✔ GET /admin/sessions -> 403 (13.5307ms)
-  ✔ GET /admin/audit -> 403 (12.8389ms)
-  ✔ GET /admin/users/6/impersonate -> 403 (12.2299ms)
-  ✔ POST /admin/users/:id/roles (o'ziga admin berish) -> 403 va audit (15.4121ms)
-  ✔ texnik tiketni biriktira olmaydi (faqat katta texnik) -> 403 (14.7997ms)
-  ✔ admin ham o'z rolini o'zgartira olmaydi (C5) (17.2409ms)
-✔ T2 — Vertikal huquq oshirish: oddiy foydalanuvchi admin endpointiga (114.5293ms)
-▶ T3 — Gorizontal huquq oshirish: bir xil roldagi boshqa foydalanuvchi resursi
-  ✔ user2 user1 ning tiketini tahrirlay olmaydi (403) (16.5109ms)
-  ✔ user2 user1 ning tiketini bekor qila olmaydi (403) (13.7604ms)
-  ✔ tech2 tech1 ga biriktirilgan tiketni ko'ra olmaydi (403) (9.6314ms)
-  ✔ foydalanuvchi boshqa foydalanuvchi sessiyasini bekor qila olmaydi (403) (22.334ms)
-✔ T3 — Gorizontal huquq oshirish: bir xil roldagi boshqa foydalanuvchi resursi (67.647ms)
-▶ T4 — Mass assignment
-  ✔ profilga role=admin, is_blocked, email qo'shilsa e'tiborsiz qoldiriladi (20.1971ms)
-  ✔ tiket yaratishda status/assignee_id/created_by yuborilsa e'tiborsiz (12.5767ms)
-✔ T4 — Mass assignment (37.4292ms)
-▶ T5 — Brute-force (A8)
-  ✔ 10 ta noto'g'ri parol: 5 tadan keyin bloklanadi, to'g'ri parol ham qabul qilinmaydi (72.1481ms)
-  ✔ mavjud bo'lmagan email ham xuddi shunday bloklanadi (email mavjudligi oshkor bo'lmaydi) (1435.9343ms)
-✔ T5 — Brute-force (A8) (1512.3001ms)
-▶ T6 — Session fixation (B2)
-  ✔ kirishdan oldingi va keyingi sessiya ID farq qiladi, eski ID ishlamaydi (10.1715ms)
-  ✔ cookie atributlari: HttpOnly, SameSite=Lax (Secure — prod sozlamasida) (3.2909ms)
-✔ T6 — Session fixation (B2) (18.0485ms)
-▶ T7 — Logout'dan keyin eski cookie (B4)
-  ✔ logoutdan keyin eski cookie bilan so'rov -> 401 (login sahifasi) (19.4502ms)
-  ✔ "barcha qurilmalardan chiqish" barcha sessiyalarni bekor qiladi (27.1971ms)
-  ✔ harakatsizlik muddati (idle) o'tgan sessiya rad etiladi (B3) (9.9125ms)
-  ✔ absolyut muddat o'tgan sessiya rad etiladi (B3) (9.9047ms)
-✔ T7 — Logout'dan keyin eski cookie (B4) (70.5481ms)
-▶ T8 — OAuth state (A6)
-  ✔ avtorizatsiya so'rovida state, nonce, PKCE S256 va to'g'ri scope bor (3.4179ms)
-  ✔ state'siz callback -> rad etiladi (400), token almashtirilmaydi (9.7017ms)
-  ✔ boshqa state bilan callback -> rad etiladi (400) (14.5861ms)
-  ✔ hujumchining (boshqa sessiyadagi) state'i qurbon sessiyasida ishlamaydi (10.5064ms)
-  ✔ to'g'ri state + yaroqli id_token -> kirish muvaffaqiyatli, code_verifier yuborilgan, state bir martalik (16.0225ms)
-✔ T8 — OAuth state (A6) (59.2359ms)
-▶ T9 — Soxta id_token (A5)
-  ✔ imzosi buzilgan (payload o'zgartirilgan) -> kirish rad etiladi (10.4238ms)
-  ✔ boshqa kalit bilan imzolangan -> kirish rad etiladi (11.736ms)
-  ✔ aud boshqa ilovaniki -> kirish rad etiladi (10.0506ms)
-  ✔ iss Google emas -> kirish rad etiladi (9.0771ms)
-  ✔ muddati o'tgan (exp) -> kirish rad etiladi (10.9789ms)
-  ✔ nonce mos emas (replay) -> kirish rad etiladi (10.6111ms)
-  ✔ email_verified=false -> kirish rad etiladi (8.1767ms)
-  ✔ alg=none (imzosiz) -> kirish rad etiladi (7.7506ms)
-✔ T9 — Soxta id_token (A5) (83.3273ms)
-▶ T10 — Open redirect
-  ✔ next="https://evil.com" -> faqat ichki sahifaga yo'naltiriladi (7.0124ms)
-  ✔ next="//evil.com" -> faqat ichki sahifaga yo'naltiriladi (6.2978ms)
-  ✔ next="/\\evil.com" -> faqat ichki sahifaga yo'naltiriladi (6.0023ms)
-  ✔ next="http:evil.com" -> faqat ichki sahifaga yo'naltiriladi (5.6918ms)
-  ✔ next="javascript:alert(1)" -> faqat ichki sahifaga yo'naltiriladi (7.3576ms)
-  ✔ next="/%2F%2Fevil.com" -> faqat ichki sahifaga yo'naltiriladi (8.092ms)
-  ✔ next=" https://evil.com" -> faqat ichki sahifaga yo'naltiriladi (8.9392ms)
-  ✔ next="/login" -> faqat ichki sahifaga yo'naltiriladi (8.1712ms)
-  ✔ oq ro'yxatdagi ichki manzil (/tickets/1) qabul qilinadi (7.6463ms)
-  ✔ Google redirect_uri faqat .env dagi qiymat — so'rovdan olinmaydi (3.1628ms)
-✔ T10 — Open redirect (72.6529ms)
-▶ T11 — CSRF
-  ✔ CSRF tokensiz rol o'zgartirish so'rovi rad etiladi (403) (10.0798ms)
-  ✔ boshqa saytdan (Origin: evil) to'g'ri token bilan ham rad etiladi (13.1475ms)
-  ✔ noto'g'ri token bilan rad etiladi; to'g'ri token va origin bilan ishlaydi (25.2297ms)
-  ✔ login formasi ham CSRF bilan himoyalangan (login CSRF) (3.0319ms)
-✔ T11 — CSRF (56.475ms)
-▶ T12 — Variant qoidasini chetlab o'tish (ABAC + impersonation)
-  ✔ tech2 tech1 ga biriktirilgan #1 tiketni yopa olmaydi (ABAC) — 403 va audit (13.5529ms)
-  ✔ katta texnik ham o'ziga biriktirilmagan tiketni yopa olmaydi (16.1365ms)
-  ✔ yopish so'roviga assignee_id qo'shib qoidani aylanib o'tib bo'lmaydi (12.8267ms)
-  ✔ biriktirilmagan (#3) tiketni hech bir texnik yopa olmaydi (11.9292ms)
-  ✔ tech1 o'ziga biriktirilgan #1 tiketni yopadi (ijobiy holat) (11.4603ms)
-  ✔ qayta biriktirilgandan keyin eski texnik tiketni yopa olmaydi (24.221ms)
-  ✔ oddiy foydalanuvchiga tiket biriktirib bo'lmaydi (13.8191ms)
-  ▶ Impersonation (o'ziga xos vazifa)
-    ✔ banner ko'rsatiladi, admin huquqlari ishlamaydi, auditda ikkala ID (49.0508ms)
-    ✔ qayta tasdiqlashsiz (parolsiz) impersonation boshlanmaydi (23.2972ms)
-    ✔ boshqa admin nomidan kirish taqiqlangan (13.3197ms)
-    ✔ oddiy foydalanuvchi impersonation boshlay olmaydi (14.688ms)
-    ✔ impersonation 30 daqiqadan keyin avtomatik tugaydi (19.619ms)
-  ✔ Impersonation (o'ziga xos vazifa) (120.3537ms)
-✔ T12 — Variant qoidasini chetlab o'tish (ABAC + impersonation) (228.6261ms)
-▶ TOTP (RFC 6238 / RFC 4226)
-  ✔ RFC 4226 HOTP test vektorlari (1.0894ms)
-  ✔ RFC 6238 vektorlari (SHA1, oxirgi 6 raqam) (0.343ms)
-  ✔ ±1 qadam qabul qilinadi, replay rad etiladi (0.3731ms)
-  ✔ base32 qaytma o'zgartirish va zaxira kodlar formati (1.33ms)
-✔ TOTP (RFC 6238 / RFC 4226) (3.8409ms)
-▶ Parol (A2–A3)
-  ✔ bcrypt cost 12, salt har safar har xil (1419.8931ms)
-  ✔ siyosat (0.4553ms)
-✔ Parol (A2–A3) (1420.5377ms)
-▶ safeNext (T10)
-  ✔ "/tickets/5" (0.3149ms)
-  ✔ "/tickets?view=mine" (0.1135ms)
-  ✔ "https://evil.com" (0.0709ms)
-  ✔ "//evil.com" (0.0717ms)
-  ✔ "/\\evil.com" (0.0341ms)
-  ✔ "/tickets/../../evil" (0.0448ms)
-  ✔ "javascript:alert(1)" (0.0217ms)
-  ✔ "/logout" (0.0277ms)
-  ✔ "" (0.0174ms)
-✔ safeNext (T10) (0.9427ms)
-▶ Audit redact (D2)
-  ✔ maxfiy maydonlar olib tashlanadi (0.3169ms)
-✔ Audit redact (D2) (0.3545ms)
-▶ Kriptografiya yordamchilari
-  ✔ PKCE: challenge = BASE64URL(SHA256(verifier)) (0.3361ms)
-  ✔ AES-256-GCM: shifrlash/ochish, o'zgartirilgan matn rad etiladi (0.6098ms)
-✔ Kriptografiya yordamchilari (1.0069ms)
-▶ verifyIdToken (A5)
-  ✔ yaroqli token qabul qilinadi (1.8537ms)
-  ✔ alg_not_allowed rad etiladi (0.8307ms)
-  ✔ unknown_kid rad etiladi (0.5676ms)
-  ✔ bad_iss rad etiladi (0.6159ms)
-  ✔ bad_aud rad etiladi (0.6463ms)
-  ✔ bad_azp rad etiladi (0.6551ms)
-  ✔ expired rad etiladi (0.6085ms)
-  ✔ iat_in_future rad etiladi (0.6085ms)
-  ✔ bad_nonce rad etiladi (0.6887ms)
-  ✔ email_not_verified rad etiladi (0.7856ms)
-  ✔ malformed rad etiladi (0.1084ms)
-  ✔ bad_signature rad etiladi (0.7389ms)
-✔ verifyIdToken (A5) (8.9343ms)
-ℹ tests 116
-ℹ suites 25
-ℹ pass 116
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 7619.3264
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 120 passed, 1 warning in 8.94s ========================

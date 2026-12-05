@@ -12,7 +12,7 @@ sequenceDiagram
     participant M as Pochta
     B->>S: GET /register
     S-->>B: forma + CSRF token
-    B->>S: POST /register (email, ism, parol, _csrf)
+    B->>S: POST /api/auth/register (email, ism, parol) + X-CSRF-Token
     S->>S: CSRF tekshiruvi
     S->>S: Parol siyosati: >=10 belgi, keng tarqalgan parollar, email/ism yo'q
     alt email allaqachon bor
@@ -38,7 +38,7 @@ sequenceDiagram
     participant DB as SQLite
     B->>S: GET /login
     S-->>B: Set-Cookie hd_sid=A (anonim sessiya, HttpOnly, SameSite=Lax) + CSRF token
-    B->>S: POST /login (email, parol, _csrf, next)
+    B->>S: POST /api/auth/login (email, parol, next) + X-CSRF-Token
     S->>DB: login_throttle: email:<email> va ip:<ip> bloklanganmi?
     alt bloklangan
         S-->>B: 429 "15 daqiqadan so'ng"
@@ -94,8 +94,8 @@ sequenceDiagram
     Note over B,S: 10. Har bir keyingi so'rovda: sessiya -> foydalanuvchi -> RBAC -> ABAC
 ```
 
-**5-qadam** (`src/routes/google.js`, `safeEqual(state, flow.state)`) bajarilmasa — hujumchi o‘z `code`ini qurbon brauzeriga “yopishtirib”, qurbonni hujumchi akkauntiga kiritishi mumkin (login CSRF).
-**8-qadam** (`src/security/google-oidc.js`, `verifyIdToken`) bajarilmasa — soxta yoki boshqa ilova uchun berilgan token bilan istalgan email nomidan kirish mumkin bo‘lardi.
+**5-qadam** (`backend/app/routers/google.py`, `safe_equal(state, flow["state"])`) bajarilmasa — hujumchi o‘z `code`ini qurbon brauzeriga “yopishtirib”, qurbonni hujumchi akkauntiga kiritishi mumkin (login CSRF).
+**8-qadam** (`backend/app/security/google_oidc.py`, `verify_id_token`) bajarilmasa — soxta yoki boshqa ilova uchun berilgan token bilan istalgan email nomidan kirish mumkin bo‘lardi.
 
 ## 4. Ikki faktorli autentifikatsiya — TOTP (A9)
 
@@ -150,7 +150,7 @@ sequenceDiagram
     actor A as Admin brauzeri
     participant S as Server
     participant DB as audit_log
-    A->>S: POST /admin/users/5/impersonate (sabab, parol yoki TOTP, _csrf)
+    A->>S: POST /api/admin/users/5/impersonate (sabab, parol yoki TOTP) + X-CSRF-Token
     S->>S: admin:impersonate? o'zi emas? maqsad admin emas? bloklanmagan? qayta tasdiqlash OK?
     S->>S: session.regenerate(admin.id, {impersonation: {targetId: 5, startedAt, reason}})
     S->>DB: impersonation.start (user_id=5, impersonator_id=admin)

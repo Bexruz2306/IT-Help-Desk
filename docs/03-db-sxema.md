@@ -1,6 +1,6 @@
 # Ma’lumotlar bazasi sxemasi (ER diagramma)
 
-To‘liq SQL: [`src/db/schema.sql`](../src/db/schema.sql). Ma’lumotlar bazasi — SQLite (Node.js `node:sqlite`). Barcha so‘rovlar parametrlangan (`?`), SQL injection’ga qarshi.
+To‘liq SQL: [`backend/app/db/schema.sql`](../backend/app/db/schema.sql). Ma’lumotlar bazasi — SQLite (Python `sqlite3`). Barcha so‘rovlar parametrlangan (`?`), SQL injection’ga qarshi.
 
 ```mermaid
 erDiagram
