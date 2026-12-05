@@ -51,6 +51,9 @@ class Config:
 
     impersonation_max_s: int = 30 * 60
 
+    # Frontend Netlify'da bo'lsa: bo'sh bo'lmasa, /api ga faqat Netlify imzolagan (x-nf-sign) so'rovlar qabul qilinadi
+    netlify_proxy_secret: str = ""
+
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_user: str = ""
@@ -91,6 +94,7 @@ def build_config(**overrides) -> Config:
         smtp_user=os.getenv("SMTP_USER", ""),
         smtp_pass=os.getenv("SMTP_PASS", ""),
         mail_from=os.getenv("MAIL_FROM") or Config.mail_from,
+        netlify_proxy_secret=os.getenv("NETLIFY_PROXY_SECRET", ""),
     )
     for k, v in overrides.items():
         setattr(cfg, k, v)

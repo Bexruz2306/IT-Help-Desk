@@ -21,6 +21,7 @@ from .db import Database
 from .errors import ApiError
 from .mailer import Mailer
 from .security.crypto import random_token, safe_equal
+from .security.proxy import forwarded_client_ip, verify_netlify_signature
 from .security.session import SessionStore
 from .security.throttle import Throttle
 
@@ -70,6 +71,16 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             resp = await call_next(request)  # frontend statik fayllari
             resp.headers.update(SECURITY_HEADERS)
             return resp
+
+        # Netlify proksi rejimi: backendga faqat imzolangan (Netlify orqali kelgan) so'rovlar qabul qilinadi
+        secret = ctx.cfg.netlify_proxy_secret
+        if secret and path != "/api/health":
+            if not verify_netlify_signature(request.headers.get("x-nf-sign"), secret):
+                return JSONResponse({"error": "forbidden", "message": "Backendga faqat sayt orqali murojaat qilish mumkin."},
+                                    status_code=403, headers=SECURITY_HEADERS)
+            ip = forwarded_client_ip(request.headers)
+            if ip:
+                request.scope["client"] = (ip, 0)  # audit va brute-force cheklovi haqiqiy mijoz IP'si bilan ishlaydi
 
         sess = ctx.sessions.load(request)
         request.state.session = sess
