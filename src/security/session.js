@@ -49,6 +49,11 @@ class Session {
   set(key, value) {
     this.data[key] = value;
     this.dirty = true;
+    if (this.destroyed) {
+      // Bekor qilingan sessiya o'rniga yangi anonim sessiya ochiladi (yangi ID bilan)
+      this.destroyed = false;
+      this.id = null;
+    }
   }
 
   unset(key) {
