@@ -1,9 +1,0 @@
-<%- include('../partials/header') %>
-<section class="card narrow">
-  <h1>Zaxira kodlar</h1>
-  <div class="alert warn">Bu kodlar <b>faqat hozir bir marta</b> ko'rsatiladi. Ularni xavfsiz joyda saqlang.
-    Har bir kod faqat bir marta ishlatiladi. Bazada kodlarning o'zi emas, HMAC xeshi saqlanadi.</div>
-  <ul class="codes"><% codes.forEach(function (c) { %><li><code><%= c %></code></li><% }) %></ul>
-  <a class="btn btn-primary" href="/account">Saqladim</a>
-</section>
-<%- include('../partials/footer') %>
