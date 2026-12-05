@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<h1>Administrator paneli</h1>
+<%- include('_nav') %>
+<form method="get" action="/admin/users" class="row">
+  <input name="q" value="<%= q %>" placeholder="Email yoki ism bo'yicha qidirish">
+  <button class="btn" type="submit">Qidirish</button>
+</form>
+<table class="table">
+  <thead><tr><th>ID</th><th>Email</th><th>Ism</th><th>Rollar</th><th>2FA</th><th>Google</th><th>Sessiyalar</th><th>Holat</th></tr></thead>
+  <tbody>
+  <% users.forEach(function (u) { %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><a href="/admin/users/<%= u.id %>"><%= u.email %></a></td>
+      <td><%= u.display_name %></td>
+      <td><%= u.roles || '—' %></td>
+      <td><%= u.totp_enabled ? '✓' : '' %></td>
+      <td><%= u.google ? '✓' : '' %></td>
+      <td><%= u.sessions %></td>
+      <td><%= u.is_blocked ? 'Bloklangan' : (u.email_verified ? 'Faol' : 'Tasdiqlanmagan') %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

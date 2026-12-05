@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Foydalanuvchi nomidan kirish</h1>
+  <p>Siz <b><%= u.displayName %></b> (<%= u.email %>) nomidan tizimga kirasiz. Bu vaqtda:</p>
+  <ul>
+    <li>sizda faqat shu foydalanuvchining ruxsatlari bo'ladi (admin huquqlari ishlamaydi);</li>
+    <li>sahifaning yuqorisida ogohlantiruvchi banner ko'rinadi;</li>
+    <li>har bir amal auditga <b>ikkala ID</b> bilan yoziladi (foydalanuvchi va siz);</li>
+    <li>parol, 2FA va sessiya sozlamalarini o'zgartirish taqiqlanadi;</li>
+    <li>rejim <%= maxMin %> daqiqadan so'ng avtomatik tugaydi.</li>
+  </ul>
+  <% if (error) { %><div class="alert err"><%= error %></div><% } %>
+  <form method="post" action="/admin/users/<%= u.id %>/impersonate">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label>Sabab (masalan, tiket raqami) <input name="reason" required minlength="5" maxlength="300"></label>
+    <% if (needTotp) { %>
+      <label>Qayta tasdiqlash: 2FA kodi <input name="code" inputmode="numeric" maxlength="6" required></label>
+    <% } else { %>
+      <label>Qayta tasdiqlash: parolingiz <input type="password" name="password" required autocomplete="current-password"></label>
+    <% } %>
+    <button class="btn btn-warn" type="submit">Boshlash</button>
+    <a class="btn" href="/admin/users/<%= u.id %>">Bekor qilish</a>
+  </form>
+</section>
+<%- include('../partials/footer') %>

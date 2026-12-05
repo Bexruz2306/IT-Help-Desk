@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1>Mening faoliyatim</h1>
+<p class="muted">Akkauntingiz bilan bog'liq oxirgi 100 ta hodisa. Administrator sizning nomingizdan ishlagan bo'lsa, bu yerda ko'rinadi.</p>
+<table class="table">
+  <thead><tr><th>Vaqt</th><th>Hodisa</th><th>Natija</th><th>IP</th><th>Admin (impersonation)</th></tr></thead>
+  <tbody>
+  <% rows.forEach(function (a) { %>
+    <tr class="<%= a.impersonator_id ? 'imp' : '' %>">
+      <td><%= fmt(a.ts) %></td><td><code><%= a.event %></code></td>
+      <td><span class="badge <%= a.result %>"><%= a.result %></span></td>
+      <td><%= a.ip %></td><td><%= a.impersonator_email || '' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

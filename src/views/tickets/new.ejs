@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Yangi tiket</h1>
+  <% if (errors.length) { %><div class="alert err"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div><% } %>
+  <form method="post" action="/tickets">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label>Sarlavha <input name="title" value="<%= form.title || '' %>" required maxlength="150"></label>
+    <label>Tavsif <textarea name="description" rows="6" required maxlength="5000"><%= form.description || '' %></textarea></label>
+    <div class="row">
+      <label>Kategoriya
+        <select name="category"><% Object.keys(CATEGORIES).forEach(function (k) { %><option value="<%= k %>" <%= form.category === k ? 'selected' : '' %>><%= CATEGORIES[k] %></option><% }) %></select>
+      </label>
+      <label>Muhimlik
+        <select name="priority"><% Object.keys(PRIORITIES).forEach(function (k) { %><option value="<%= k %>" <%= (form.priority || 'medium') === k ? 'selected' : '' %>><%= PRIORITIES[k] %></option><% }) %></select>
+      </label>
+    </div>
+    <button class="btn btn-primary" type="submit">Yuborish</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

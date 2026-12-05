@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' — ' : '' %>IT Help Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<% if (impersonator) { %>
+  <div class="impersonation-banner" role="alert">
+    <strong>DIQQAT: impersonation rejimi.</strong>
+    Siz <b><%= user.displayName %></b> (<%= user.email %>) nomidan ishlayapsiz.
+    Haqiqiy foydalanuvchi: admin <b><%= impersonator.email %></b>.
+    Barcha amallar auditga ikkala ID bilan yoziladi.
+    <form method="post" action="/impersonation/stop" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <button type="submit" class="btn btn-light">Tugatish</button>
+    </form>
+  </div>
+<% } %>
+<header class="topbar">
+  <a class="brand" href="/">IT Help Desk</a>
+  <% if (user) { %>
+  <nav>
+    <a href="/dashboard" class="<%= path === '/dashboard' ? 'active' : '' %>">Bosh sahifa</a>
+    <a href="/tickets" class="<%= path.startsWith('/tickets') ? 'active' : '' %>">Tiketlar</a>
+    <% if (can('ticket:create')) { %><a href="/tickets/new">+ Yangi tiket</a><% } %>
+    <% if (can('admin:users:read')) { %><a href="/admin/users" class="<%= path.startsWith('/admin') ? 'active' : '' %>">Admin</a><% } %>
+  </nav>
+  <div class="who">
+    <a href="/account"><%= user.displayName %></a>
+    <span class="roles"><%= user.roleTitles.join(', ') %></span>
+    <form method="post" action="/logout" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <button type="submit" class="btn btn-small">Chiqish</button>
+    </form>
+  </div>
+  <% } %>
+</header>
+<main class="container">

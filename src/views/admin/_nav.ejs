@@ -1,0 +1,5 @@
+<nav class="tabs">
+  <% if (can('admin:users:read')) { %><a href="/admin/users" class="<%= path.startsWith('/admin/users') ? 'active' : '' %>">Foydalanuvchilar</a><% } %>
+  <% if (can('admin:sessions:manage')) { %><a href="/admin/sessions" class="<%= path === '/admin/sessions' ? 'active' : '' %>">Sessiyalar</a><% } %>
+  <% if (can('admin:audit:read')) { %><a href="/admin/audit" class="<%= path === '/admin/audit' ? 'active' : '' %>">Audit jurnali</a><% } %>
+</nav>

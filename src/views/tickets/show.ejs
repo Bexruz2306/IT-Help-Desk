@@ -1,0 +1,89 @@
+<%- include('../partials/header') %>
+<p><a href="/tickets">← Tiketlar</a></p>
+<h1>#<%= t.id %> — <%= t.title %></h1>
+<div class="meta">
+  <span class="badge s-<%= t.status %>"><%= STATUSES[t.status] %></span>
+  <span class="badge p-<%= t.priority %>"><%= PRIORITIES[t.priority] %></span>
+  <span><%= CATEGORIES[t.category] %></span>
+  <span>Muallif: <b><%= creator.display_name %></b></span>
+  <span>Texnik: <b><%= assignee ? assignee.display_name : 'biriktirilmagan' %></b></span>
+  <span>Ochilgan: <%= fmt(t.created_at) %></span>
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Tavsif</h2>
+    <p class="pre"><%= t.description %></p>
+    <% if (t.status === 'closed') { %>
+      <h3>Yechim</h3><p class="pre"><%= t.resolution %></p>
+      <p class="muted">Yopilgan: <%= fmt(t.closed_at) %></p>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <h2>Amallar</h2>
+    <% if (!Object.values(allowed).some(Boolean)) { %><p class="muted">Bu tiket bo'yicha amallar mavjud emas.</p><% } %>
+
+    <% if (allowed.assign) { %>
+      <form method="post" action="/tickets/<%= t.id %>/assign" class="row">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <select name="assigneeId"><% technicians.forEach(function (u) { %><option value="<%= u.id %>" <%= t.assignee_id === u.id ? 'selected' : '' %>><%= u.display_name %></option><% }) %></select>
+        <button class="btn" type="submit">Biriktirish</button>
+      </form>
+    <% } %>
+    <% if (allowed.start) { %>
+      <form method="post" action="/tickets/<%= t.id %>/start">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button class="btn" type="submit">Ishni boshlash</button>
+      </form>
+    <% } %>
+    <% if (allowed.close) { %>
+      <form method="post" action="/tickets/<%= t.id %>/close">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <label>Yechim <textarea name="resolution" rows="3" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Tiketni yopish</button>
+      </form>
+    <% } else if (can('ticket:close') && ['open','in_progress'].includes(t.status)) { %>
+      <p class="hint">ABAC: tiketni faqat unga biriktirilgan texnik yopa oladi.</p>
+    <% } %>
+    <% if (allowed.edit) { %>
+      <details><summary>Tahrirlash</summary>
+        <form method="post" action="/tickets/<%= t.id %>/edit">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <label>Sarlavha <input name="title" value="<%= t.title %>" required></label>
+          <label>Tavsif <textarea name="description" rows="4" required><%= t.description %></textarea></label>
+          <input type="hidden" name="category" value="<%= t.category %>">
+          <label>Muhimlik <select name="priority"><% Object.keys(PRIORITIES).forEach(function (k) { %><option value="<%= k %>" <%= t.priority === k ? 'selected' : '' %>><%= PRIORITIES[k] %></option><% }) %></select></label>
+          <button class="btn" type="submit">Saqlash</button>
+        </form>
+      </details>
+    <% } %>
+    <% if (allowed.cancel) { %>
+      <form method="post" action="/tickets/<%= t.id %>/cancel">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button class="btn btn-danger" type="submit">Bekor qilish</button>
+      </form>
+    <% } %>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Izohlar</h2>
+  <% if (!comments.length) { %><p class="muted">Izohlar yo'q.</p><% } %>
+  <% comments.forEach(function (c) { %>
+    <div class="comment">
+      <div class="c-head"><b><%= c.author_name %></b> · <%= fmt(c.created_at) %>
+        <% if (c.impersonator_name) { %><span class="badge denied">admin <%= c.impersonator_name %> tomonidan (impersonation)</span><% } %>
+      </div>
+      <p class="pre"><%= c.body %></p>
+    </div>
+  <% }) %>
+  <% if (allowed.comment) { %>
+    <form method="post" action="/tickets/<%= t.id %>/comments">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <label>Izoh <textarea name="body" rows="3" required maxlength="3000"></textarea></label>
+      <button class="btn" type="submit">Yuborish</button>
+    </form>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

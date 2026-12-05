@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>2FA ni yoqish</h1>
+  <ol>
+    <li>Telefoningizda <b>Google Authenticator</b> (yoki boshqa TOTP ilova) ni oching.</li>
+    <li>Quyidagi QR kodni skanerlang yoki kalitni qo'lda kiriting.</li>
+    <li>Ilova ko'rsatgan 6 xonali kodni kiriting.</li>
+  </ol>
+  <p class="center"><img src="<%= qr %>" alt="TOTP QR kod" width="220" height="220"></p>
+  <p class="center"><code class="secret"><%= secret.match(/.{1,4}/g).join(' ') %></code></p>
+  <% if (error) { %><div class="alert err"><%= error %></div><% } %>
+  <form method="post" action="/account/2fa/enable" autocomplete="off">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label>6 xonali kod <input name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required autofocus></label>
+    <button class="btn btn-primary" type="submit">Tasdiqlash va yoqish</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

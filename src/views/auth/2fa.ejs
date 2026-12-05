@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Ikki faktorli tasdiqlash</h1>
+  <p>Google Authenticator ilovasidagi 6 xonali kodni yoki zaxira kodlardan birini kiriting.</p>
+  <% if (error) { %><div class="alert err"><%= error %></div><% } %>
+  <form method="post" action="/login/2fa" autocomplete="off">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <label>Kod <input name="code" inputmode="numeric" maxlength="11" required autofocus placeholder="123456 yoki XXXXX-XXXXX"></label>
+    <button type="submit" class="btn btn-primary">Tasdiqlash</button>
+  </form>
+  <p class="links"><a href="/login">Bekor qilish</a></p>
+</section>
+<%- include('../partials/footer') %>

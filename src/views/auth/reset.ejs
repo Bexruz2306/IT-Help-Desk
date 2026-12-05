@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Yangi parol o'rnatish</h1>
+  <% if (errors.length) { %>
+    <div class="alert err"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form method="post" action="/reset-password">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+    <input type="hidden" name="token" value="<%= token %>">
+    <label>Yangi parol <input type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+    <label>Takrorlang <input type="password" name="password2" required minlength="10" autocomplete="new-password"></label>
+    <button type="submit" class="btn btn-primary">Saqlash</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<h1>Faol sessiyalar</h1>
+<p class="muted">Harakatsizlik muddati: <%= Math.round(idleMs / 60000) %> daqiqa. Sessiya ID ning o'zi emas, faqat ommaviy identifikatori ko'rsatiladi.</p>
+<table class="table">
+  <thead><tr><th>ID</th><th>Boshlangan</th><th>Oxirgi faollik</th><th>Absolyut tugash</th><th>IP</th><th>Brauzer</th><th></th></tr></thead>
+  <tbody>
+  <% sessions.forEach(function (s) { %>
+    <tr class="<%= s.ref === currentRef ? 'current' : '' %>">
+      <td><code><%= s.ref %></code><%= s.ref === currentRef ? ' (joriy)' : '' %></td>
+      <td><%= fmt(s.created_at) %></td>
+      <td><%= fmt(s.last_seen) %></td>
+      <td><%= fmt(s.absolute_expires) %></td>
+      <td><%= s.ip %></td>
+      <td class="ua"><%= s.user_agent %></td>
+      <td>
+        <% if (!impersonator) { %>
+        <form method="post" action="/account/sessions/<%= s.ref %>/revoke" class="inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <button class="btn btn-small" type="submit">Bekor qilish</button>
+        </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% if (!impersonator) { %>
+<form method="post" action="/account/sessions/revoke-all">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <button class="btn btn-danger" type="submit">Barcha qurilmalardan chiqish</button>
+</form>
+<% } %>
+<%- include('../partials/footer') %>
