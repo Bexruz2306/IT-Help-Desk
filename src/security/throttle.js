@@ -18,12 +18,13 @@ function createThrottle(db, cfg) {
   function fail(key, limit, now = Date.now()) {
     const row = db.get('SELECT * FROM login_throttle WHERE key = ?', key);
     if (!row || now - row.first_failure > windowMs || (row.locked_until && row.locked_until <= now)) {
+      const lockedUntil = limit <= 1 ? now + lockMs : null;
       db.run(
-        `INSERT INTO login_throttle(key, failures, first_failure, locked_until) VALUES (?, 1, ?, NULL)
-         ON CONFLICT(key) DO UPDATE SET failures = 1, first_failure = excluded.first_failure, locked_until = NULL`,
-        key, now,
+        `INSERT INTO login_throttle(key, failures, first_failure, locked_until) VALUES (?, 1, ?, ?)
+         ON CONFLICT(key) DO UPDATE SET failures = 1, first_failure = excluded.first_failure, locked_until = excluded.locked_until`,
+        key, now, lockedUntil,
       );
-      return { failures: 1, lockedNow: limit <= 1 };
+      return { failures: 1, lockedNow: Boolean(lockedUntil) };
     }
     const failures = row.failures + 1;
     const lockedUntil = failures >= limit ? now + lockMs : null;
