@@ -1,0 +1,19 @@
+# Bog'liqliklar
+node_modules/
+
+# Maxfiy sozlamalar (D2): client_secret, kalitlar faqat .env da
+.env
+.env.*
+!.env.example
+
+# Ma'lumotlar bazasi, simulyatsiya qilingan pochta va loglar
+data/
+*.db
+*.db-journal
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
