@@ -1,7 +1,7 @@
 # IT Help Desk (tiketlar) — autentifikatsiya va avtorizatsiya
 
 “Foydalanishlarni boshqarish” fanidan individual loyiha, **16-variant**.
-Talaba: Baxranov Bexruz Saidqul o‘g‘li, guruh AMIT-KUN-AX-UZ-2402.
+Talaba: Baxranov B., guruh AMIT-KUN-AX-UZ-2402.
 
 | | |
 |---|---|
