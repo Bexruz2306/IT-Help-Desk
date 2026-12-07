@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/privacy.css" />
+  <title>Maxfiylik siyosati — IT Help Desk</title>
+</head>
+<body>
+<main>
+  <p><a href="/">← IT Help Desk</a></p>
+  <h1>Maxfiylik siyosati</h1>
+  <p class="muted">Oxirgi yangilanish: 2026-yil 7-dekabr</p>
+
+  <p>IT Help Desk — “Foydalanishlarni boshqarish” fani bo‘yicha o‘quv loyihasi: xodimlar IT muammolari haqida tiket ochadigan va texniklar ularni hal qiladigan veb-tizim. Bu sahifa tizim qanday ma’lumotlarni yig‘ishi, ulardan nima uchun foydalanishi va qanday himoya qilishini tushuntiradi.</p>
+
+  <h2>1. Qanday ma’lumotlar yig‘iladi</h2>
+  <ul>
+    <li><b>Hisob ma’lumotlari:</b> email manzil, ko‘rsatiladigan ism. Parol bilan ro‘yxatdan o‘tsangiz — parolning bcrypt xeshi (parolning o‘zi saqlanmaydi).</li>
+    <li><b>Google orqali kirsangiz:</b> Google’dan faqat <code>openid email profile</code> doirasidagi ma’lumotlar olinadi — Google akkaunt identifikatori (<code>sub</code>), email, emailning tasdiqlanganligi va ism. Google parolingiz, kontaktlaringiz, fayllaringiz yoki boshqa ma’lumotlaringizga kirish <b>so‘ralmaydi</b>.</li>
+    <li><b>Ikki faktorli autentifikatsiya yoqilsa:</b> TOTP siri (shifrlangan holda) va zaxira kodlarning xeshlari.</li>
+    <li><b>Sessiya:</b> tizimga kirganingizda brauzerga bitta sessiya cookie’si (<code>hd_sid</code>) yoziladi; serverda sessiya bilan birga IP manzil va brauzer turi (User-Agent) saqlanadi. Reklama yoki kuzatuv cookie’lari ishlatilmaydi.</li>
+    <li><b>Siz kiritgan ma’lumotlar:</b> tiketlar, izohlar va ularning holati.</li>
+    <li><b>Xavfsizlik jurnali:</b> kirish, chiqish, muvaffaqiyatsiz urinishlar, rad etilgan so‘rovlar va rol o‘zgarishlari vaqti, foydalanuvchi, IP manzil va natija bilan yoziladi. Jurnalga parol, token yoki maxfiy kalitlar yozilmaydi.</li>
+  </ul>
+
+  <h2>2. Ma’lumotlardan nima uchun foydalaniladi</h2>
+  <ul>
+    <li>Sizni tanib, tizimga kiritish (autentifikatsiya) va sizga ruxsat etilgan amallarni aniqlash (avtorizatsiya).</li>
+    <li>Tiketlarni yaratish, biriktirish va hal qilish.</li>
+    <li>Hisobingizni himoya qilish: brute-force urinishlarini bloklash, shubhali faollikni aniqlash, xavfsizlik auditi.</li>
+    <li>Email tasdiqlash va parolni tiklash xatlarini yuborish.</li>
+  </ul>
+  <p>Ma’lumotlar reklama, profillash yoki boshqa maqsadlarda ishlatilmaydi.</p>
+
+  <h2>3. Ma’lumotlar kimga beriladi</h2>
+  <p>Ma’lumotlar sotilmaydi va uchinchi shaxslarga berilmaydi. Ular faqat tizim ishlashi uchun zarur xizmatlarda saqlanadi va uzatiladi: frontend hostingi (Netlify), backend serveri va pochta yuborish xizmati. Google’dan olingan ma’lumotlar faqat kirish uchun ishlatiladi va Google API foydalanuvchi ma’lumotlari siyosatiga, jumladan cheklangan foydalanish (Limited Use) talablariga mos keladi.</p>
+
+  <h2>4. Saqlash muddati</h2>
+  <ul>
+    <li>Sessiyalar 30 daqiqa harakatsizlikdan yoki 8 soatdan keyin, shuningdek tizimdan chiqqaningizda o‘chiriladi.</li>
+    <li>Hisob ma’lumotlari va tiketlar hisob mavjud ekan saqlanadi.</li>
+    <li>Xavfsizlik jurnali yozuvlari o‘zgartirilmaydigan (hash-zanjir) shaklda saqlanadi, chunki ular xavfsizlik hodisalarini tekshirish uchun kerak.</li>
+  </ul>
+
+  <h2>5. Himoya</h2>
+  <p>Barcha ulanishlar HTTPS orqali. Parollar bcrypt (cost 12) bilan xeshlanadi, TOTP sirlari AES-256-GCM bilan shifrlanadi, sessiya cookie’si <code>HttpOnly</code>, <code>Secure</code> va <code>SameSite=Lax</code> bayroqlari bilan o‘rnatiladi. Har bir so‘rovda ruxsatlar server tomonida tekshiriladi.</p>
+
+  <h2>6. Sizning huquqlaringiz</h2>
+  <ul>
+    <li><b>Ko‘rish:</b> “Profil” sahifasida hisob ma’lumotlaringizni, faol sessiyalaringizni va “Mening faoliyatim” bo‘limida o‘zingizga oid jurnal yozuvlarini ko‘rasiz.</li>
+    <li><b>O‘zgartirish:</b> ismingizni va parolingizni profil sahifasida o‘zgartirishingiz mumkin.</li>
+    <li><b>Google’ni uzish:</b> profil sahifasida Google akkauntini hisobingizdan uzishingiz, shuningdek <a href="https://myaccount.google.com/connections">Google akkaunt sozlamalarida</a> ilovaga berilgan ruxsatni bekor qilishingiz mumkin.</li>
+    <li><b>O‘chirish:</b> hisobingizni o‘chirish uchun tizim administratoriga murojaat qiling.</li>
+  </ul>
+
+  <h2>7. O‘zgarishlar</h2>
+  <p>Siyosat o‘zgarsa, shu sahifa yangilanadi va yuqoridagi sana o‘zgaradi.</p>
+</main>
+</body>
+</html>

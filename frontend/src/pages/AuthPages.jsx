@@ -74,6 +74,7 @@ export function LoginPage() {
           {googleEnabled
             ? <a className="btn google block" href={`/api/auth/google?next=${encodeURIComponent(next)}`}><GoogleIcon /> Google orqali davom etish</a>
             : <button className="btn google block" disabled title="Google OAuth .env da sozlanmagan"><GoogleIcon /> Google orqali (sozlanmagan)</button>}
+          <p className="muted small" style={{ textAlign: 'center', marginBottom: 0 }}><a href="/privacy.html">Maxfiylik siyosati</a></p>
         </div>
       </main>
     </div>
