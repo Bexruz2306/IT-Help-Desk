@@ -125,7 +125,7 @@ Parol — `.env` dagi `SEED_DEMO_PASSWORD`. Yangi hisob ochish uchun kirish sahi
 * [docs/03-db-sxema.md](docs/03-db-sxema.md) — ER diagramma
 * [docs/04-xavfsizlik-testlari.md](docs/04-xavfsizlik-testlari.md) — T1–T12 natijalari, qo‘lda takrorlash, tuzatishlar
 * [docs/05-nazorat-savollari.md](docs/05-nazorat-savollari.md) — nazorat savollariga javoblar
-* [docs/06-deploy.md](docs/06-deploy.md) — internetga joylash: Netlify (frontend) + Render (backend)
+* [docs/06-deploy.md](docs/06-deploy.md) — internetga joylash: Netlify (frontend + domen) + Contabo VPS (backend, `deploy/contabo/`)
 * [docs/test-natijalari.txt](docs/test-natijalari.txt) — `pytest -v` chiqishi
 
 ## Loyiha tuzilmasi

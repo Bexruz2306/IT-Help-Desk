@@ -1,0 +1,31 @@
+# IT Help Desk backend (FastAPI). setup.sh /etc/systemd/system/ ga o'rnatadi.
+# Boshqarish: systemctl status|restart it-helpdesk   Loglar: journalctl -u it-helpdesk -f
+[Unit]
+Description=IT Help Desk backend (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=helpdesk
+Group=helpdesk
+WorkingDirectory=/opt/it-helpdesk/backend
+EnvironmentFile=/etc/it-helpdesk/backend.env
+# Faqat localhost: tashqaridan Caddy (HTTPS) orqali kiriladi. SQLite uchun bitta worker.
+ExecStart=/opt/it-helpdesk/backend/.venv/bin/uvicorn app.server:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-server-header
+Restart=always
+RestartSec=3
+
+# Himoya: servis faqat o'z papkalariga yoza oladi
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/it-helpdesk /opt/it-helpdesk/backend/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
