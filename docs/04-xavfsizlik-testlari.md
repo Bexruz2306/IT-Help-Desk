@@ -47,6 +47,14 @@ const call = async (method, url, body) => {
 ### T2 — Vertikal
 `user1` bilan: `await call('POST', '/api/admin/users/5/roles', {role: 'admin', action: 'grant'})` → `[403, {error: 'forbidden'}]`.
 
+### T3 — Gorizontal
+`user2` bilan (u ham `user` rolida, lekin #1 tiket `user1` niki):
+```js
+await call('PATCH', '/api/tickets/1', {title: 'Buzildi', description: 'Boshqa odam tiketini o‘zgartirish urinishi', category: 'other', priority: 'low'})  // → [403, …]
+await call('POST', '/api/tickets/1/cancel')                                                                                                     // → [403, …]
+```
+Tiket #1 sarlavhasi o‘zgarmaydi (`user1` bilan kirib tekshiring). Xuddi shunday `tech2` bilan `http://localhost:5173/tickets/1` → **🚫 Ruxsat yo‘q** (u tech1 ga biriktirilgan). Auditda `authz.denied`.
+
 ### T4 — Mass assignment
 `await call('PATCH', '/api/account/profile', {displayName: 'Test Ism', role: 'admin', email: 'x@evil.com'})` → 200, lekin rol va email o‘zgarmaydi; auditda `ignoredFields: ["email","role"]`.
 
