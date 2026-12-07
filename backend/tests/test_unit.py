@@ -125,3 +125,17 @@ def test_id_token_rad_etiladi(reason):
     with pytest.raises(IdTokenError) as e:
         verify(BAD[reason]())
     assert e.value.reason == reason
+
+
+class TestMailer:
+    def test_smtp_xatosi_sorovga_otmaydi_va_kuttirmaydi(self):
+        """A10: SMTP ishlamasa ham send() xato bermaydi va darhol qaytadi — javob vaqti/kodi email mavjudligini oshkor qilmaydi."""
+        from types import SimpleNamespace
+
+        from app.mailer import Mailer
+
+        cfg = SimpleNamespace(env="development", smtp_host="127.0.0.1", smtp_port=1, smtp_user="", smtp_pass="",
+                              mail_from="test@helpdesk.local", outbox_dir="")
+        t0 = time.monotonic()
+        Mailer(cfg).send("user@example.com", "Mavzu", "Matn")
+        assert time.monotonic() - t0 < 0.5
