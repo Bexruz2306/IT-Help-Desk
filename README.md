@@ -64,7 +64,7 @@ API hujjati (Swagger): http://localhost:8000/api/docs
 
 ```powershell
 cd backend
-.venv\Scripts\python -m pytest -v      # 124 ta test: T1–T12, A1–A10, D1–D2, deny-by-default, Netlify proksi
+.venv\Scripts\python -m pytest -v      # 125 ta test: T1–T12, A1–A10, D1–D2, deny-by-default, Netlify proksi
 ```
 
 ### Demo foydalanuvchilar
