@@ -2,7 +2,7 @@
 # IT Help Desk backend — Contabo VPS (Ubuntu 24.04) ga birinchi marta o'rnatish.
 #
 #   sudo bash setup.sh <api-domen> <sayt-manzili>
-#   misol: sudo bash setup.sh api.77-216-186-171.sslip.io https://<sayt>.netlify.app
+#   misol: sudo bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app
 #
 # Nima qiladi:
 #   1) Python 3.12, git, sqlite3, Caddy (HTTPS uchun) o'rnatadi; faqat 22, 80, 443 portlar ochiq qoladi
@@ -17,7 +17,7 @@ API_DOMAIN="${1:-}"
 SITE_URL="${2:-}"
 if [[ -z "$API_DOMAIN" || -z "$SITE_URL" ]]; then
   echo "Foydalanish: sudo bash setup.sh <api-domen> <sayt-manzili>"
-  echo "Misol:       sudo bash setup.sh api.77-216-186-171.sslip.io https://<sayt>.netlify.app"
+  echo "Misol:       sudo bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app"
   exit 1
 fi
 SITE_URL="${SITE_URL%/}"

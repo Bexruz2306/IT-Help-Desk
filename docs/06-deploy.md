@@ -4,7 +4,7 @@
 
 ```
  Foydalanuvchi brauzeri
-        │  https://<sayt>.netlify.app                  (bitta domen — Netlify sayti)
+        │  https://it-helpdesk-bexruz.netlify.app                  (bitta domen — Netlify sayti)
         ▼
  ┌──────────────── Netlify ────────────────┐
  │  /, /login, /tickets ...  → React (dist) │
@@ -44,7 +44,7 @@ Repozitoriydagi fayllar:
 
 1. https://app.netlify.com → **Add new site → Import an existing project → GitHub** → `IT-Help-Desk` → **Deploy**.
    Build sozlamalari `netlify.toml` dan olinadi. Hozircha `/api` ishlamaydi, bu normal.
-2. Sayt manzili: Netlify bergan `https://<sayt>.netlify.app` (Site configuration → **Change site name** bilan nomini o‘zgartirish mumkin). Netlify HTTPS sertifikatini o‘zi beradi.
+2. Sayt manzili: Netlify bergan `https://it-helpdesk-bexruz.netlify.app` (Site configuration → **Change site name** bilan nomini o‘zgartirish mumkin). Netlify HTTPS sertifikatini o‘zi beradi.
 3. Backend domeni sotib olinmaydi: **sslip.io** IP manzildan avtomatik DNS beradi — `api.77-216-186-171.sslip.io` → `77.216.186.171`. DNS yozuvi qo‘shish shart emas.
    Tekshirish: `nslookup api.77-216-186-171.sslip.io` VPS IP’ni ko‘rsatadi.
    > O‘z domeningiz bo‘lsa (`.com`, `.uz`), `api` A-yozuvini VPS IP’ga yo‘naltiring va quyidagi barcha joylarda sslip.io manzilini shu domenga almashtiring.
@@ -59,7 +59,7 @@ Repozitoriydagi fayllar:
 3. O‘rnatish skriptini yuklab, ishga tushiring (domenlarni o‘zingiznikiga almashtiring):
    ```bash
    curl -fsSLO https://raw.githubusercontent.com/Bexruz2306/IT-Help-Desk/main/deploy/contabo/setup.sh
-   bash setup.sh api.77-216-186-171.sslip.io https://<sayt>.netlify.app
+   bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app
    ```
    **Muhim:** skript oxirida chiqadigan ikki qiymatni saqlab qo‘ying:
    - `NETLIFY_PROXY_SECRET` (3-qadamda Netlify’ga qo‘yiladi);
@@ -81,13 +81,13 @@ Repozitoriydagi fayllar:
    - Value: setup.sh chiqargan qiymat (serverdagi bilan **aynan bir xil**)
    - Scopes: **Runtime** belgilangan bo‘lishi **shart**. Usiz imzo qo‘shilmaydi va hamma so‘rov 403 oladi.
 3. **Deploys → Trigger deploy → Deploy site**.
-4. `https://<sayt>.netlify.app` ni oching → `admin@helpdesk.local` + demo parol bilan kiring.
+4. `https://it-helpdesk-bexruz.netlify.app` ni oching → `admin@helpdesk.local` + demo parol bilan kiring.
 
 ## 4-qadam. Google orqali kirish
 
 Google Cloud Console → **Credentials** → OAuth client (lokaldagi client’ga qo‘shsangiz ham bo‘ladi):
-- **Authorized JavaScript origins:** `https://<sayt>.netlify.app`
-- **Authorized redirect URIs:** `https://<sayt>.netlify.app/api/auth/google/callback`
+- **Authorized JavaScript origins:** `https://it-helpdesk-bexruz.netlify.app`
+- **Authorized redirect URIs:** `https://it-helpdesk-bexruz.netlify.app/api/auth/google/callback`
 
 Serverda:
 ```bash
@@ -124,7 +124,7 @@ Frontend esa o‘zi yangilanadi: GitHub’ga push qilganingizda Netlify avtomati
 
 ## Tekshirish ro‘yxati
 
-- [ ] `https://<sayt>.netlify.app` ochiladi, kirish sahifasida **Kirish / Ro‘yxatdan o‘tish** tablari bor
+- [ ] `https://it-helpdesk-bexruz.netlify.app` ochiladi, kirish sahifasida **Kirish / Ro‘yxatdan o‘tish** tablari bor
 - [ ] Demo admin bilan kirish ishlaydi
 - [ ] DevTools → Application → Cookies → `hd_sid`: **HttpOnly ✓, Secure ✓, SameSite=Lax**
 - [ ] `https://api.77-216-186-171.sslip.io/api/auth/me` → **403**
@@ -138,10 +138,10 @@ Frontend esa o‘zi yangilanadi: GitHub’ga push qilganingizda Netlify avtomati
 | Belgi | Sabab | Yechim |
 |---|---|---|
 | Hamma API so‘rovi **403** “faqat sayt orqali…” | `NETLIFY_PROXY_SECRET` Netlify’da yo‘q, *Runtime* scope belgilanmagan yoki serverdagidan farq qiladi | Ikkala joyda bir xil qiymat, Netlify’da qayta deploy |
-| Kirishda **403 csrf** | `backend.env` dagi `BASE_URL` sayt manziliga teng emas (masalan `www.` bilan/siz) | `BASE_URL=https://<sayt>.netlify.app` (oxirida `/` siz) → restart |
+| Kirishda **403 csrf** | `backend.env` dagi `BASE_URL` sayt manziliga teng emas (masalan `www.` bilan/siz) | `BASE_URL=https://it-helpdesk-bexruz.netlify.app` (oxirida `/` siz) → restart |
 | **502 / 504** | Backend ishlamayapti yoki `netlify.toml` dagi manzil noto‘g‘ri | `systemctl status it-helpdesk`, `curl https://api.77-216-186-171.sslip.io/api/health` |
 | Caddy sertifikat ololmadi | 80/443 portlari yopiq | `sudo ufw status`; `journalctl -u caddy -n 50`; kutib `systemctl restart caddy` |
-| Google: `redirect_uri_mismatch` | Console’dagi URI noto‘g‘ri | `https://<sayt>.netlify.app/api/auth/google/callback` aynan shunday bo‘lsin |
+| Google: `redirect_uri_mismatch` | Console’dagi URI noto‘g‘ri | `https://it-helpdesk-bexruz.netlify.app/api/auth/google/callback` aynan shunday bo‘lsin |
 | setup.sh: “Python 3.12+ kerak” | VPS’da eski Ubuntu | Contabo panelida **Reinstall → Ubuntu 24.04** |
 
 ## Xavfsizlik bo‘yicha eslatma
