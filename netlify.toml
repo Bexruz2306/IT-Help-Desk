@@ -10,13 +10,13 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# 1) API -> backend (Contabo, Caddy HTTPS). ⚠️ "sizning-domeningiz.com" ni o'z domeningizga almashtiring:
-#    DNS'da api.<domen> A-yozuvi Contabo VPS IP manziliga qaraydi (docs/06-deploy.md, 3-qadam).
+# 1) API -> backend (Contabo VPS 77.216.186.171, Caddy HTTPS). Domen sslip.io orqali: IP'dan avtomatik
+#    DNS, alohida A-yozuv kerak emas (docs/06-deploy.md, 3-qadam).
 #    signed: Netlify har bir so'rovga NETLIFY_PROXY_SECRET bilan imzolangan x-nf-sign sarlavhasini qo'shadi;
 #    backend imzosiz so'rovlarni rad etadi (to'g'ridan-to'g'ri murojaat va soxta IP'ga qarshi).
 [[redirects]]
   from = "/api/*"
-  to = "https://api.sizning-domeningiz.com/api/:splat"
+  to = "https://api.77-216-186-171.sslip.io/api/:splat"
   status = 200
   force = true
   signed = "NETLIFY_PROXY_SECRET"
