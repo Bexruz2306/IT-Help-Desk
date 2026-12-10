@@ -24,7 +24,6 @@ from .security.crypto import random_token, safe_equal
 from .security.proxy import forwarded_client_ip, verify_netlify_signature
 from .security.session import SessionStore
 from .security.throttle import Throttle
-from midlayer import S
 log = logging.getLogger("helpdesk")
 UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
 from fastapi.middleware.cors import CORSMiddleware
