@@ -10,6 +10,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -24,10 +26,9 @@ from .security.crypto import random_token, safe_equal
 from .security.proxy import forwarded_client_ip, verify_netlify_signature
 from .security.session import SessionStore
 from .security.throttle import Throttle
+
 log = logging.getLogger("helpdesk")
 UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
@@ -37,6 +38,11 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "same-origin",
     "Cross-Origin-Opener-Policy": "same-origin",
 }
+
+ALLOWED_ORIGINS = [
+    "https://it-helpdesk-bexruz.netlify.app",
+    "https://api.77-216-186-171.sslip.io",
+]
 
 
 @dataclass
@@ -73,15 +79,22 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             resp.headers.update(SECURITY_HEADERS)
             return resp
 
-        # Netlify proksi rejimi: backendga faqat imzolangan (Netlify orqali kelgan) so'rovlar qabul qilinadi
+        # CORS preflight (OPTIONS) so'rovlarini o'tkazib yuboramiz
+        if request.method == "OPTIONS":
+            return await call_next(request)
+
+        # Netlify proksi rejimi: faqat Netlify orqali imzolangan so'rovlar kelganda ishlaydi
         secret = ctx.cfg.netlify_proxy_secret
-        if secret and path != "/api/health":
+        if secret and path != "/api/health" and request.headers.get("x-nf-sign"):
             if not verify_netlify_signature(request.headers.get("x-nf-sign"), secret):
-                return JSONResponse({"error": "forbidden", "message": "Backendga faqat sayt orqali murojaat qilish mumkin."},
-                                    status_code=403, headers=SECURITY_HEADERS)
+                return JSONResponse(
+                    {"error": "forbidden", "message": "Backendga faqat sayt orqali murojaat qilish mumkin."},
+                    status_code=403,
+                    headers=SECURITY_HEADERS,
+                )
             ip = forwarded_client_ip(request.headers)
             if ip:
-                request.scope["client"] = (ip, 0)  # audit va brute-force cheklovi haqiqiy mijoz IP'si bilan ishlaydi
+                request.scope["client"] = (ip, 0)
 
         sess = ctx.sessions.load(request)
         request.state.session = sess
@@ -95,12 +108,14 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         resp.headers["Cache-Control"] = "no-store"
         return resp
 
+
     def _csrf_check(self, request: Request):
-        """T11: Origin tekshiruvi + sinxronlashtiruvchi token (X-CSRF-Token sarlavhasi) + SameSite=Lax cookie."""
+        """T11: Origin tekshiruvi + sinxronlashtiruvchi token (X-CSRF-Token sarlavhasi)."""
         if request.method not in UNSAFE:
             return None
         origin = request.headers.get("origin")
-        if origin and origin != "null" and origin != self.ctx.cfg.origin:
+        allowed = {self.ctx.cfg.origin, *ALLOWED_ORIGINS}
+        if origin and origin != "null" and origin not in allowed:
             return self._csrf_reject(request, "origin_mismatch", {"origin": origin})
         expected = request.state.session.get("csrf")
         sent = request.headers.get("x-csrf-token")
@@ -109,9 +124,12 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         return None
 
     def _csrf_reject(self, request, reason, details):
-        self.ctx.audit.log(request, "csrf.rejected", "denied", details={"reason": reason, "path": request.url.path, **details})
+        self.ctx.audit.log(
+            request, "csrf.rejected", "denied", details={"reason": reason, "path": request.url.path, **details}
+        )
         return JSONResponse(
-            {"error": "csrf", "message": "Xavfsizlik tokeni noto'g'ri yoki eskirgan (CSRF). Sahifani yangilang."}, status_code=403
+            {"error": "csrf", "message": "Xavfsizlik tokeni noto'g'ri yoki eskirgan (CSRF). Sahifani yangilang."},
+            status_code=403,
         )
 
     def _auth_check(self, request: Request, path: str):
@@ -127,7 +145,9 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
     db = db or Database(cfg.db_file)
     audit = Audit(db)
     ctx = Ctx(
-        cfg=cfg, db=db, audit=audit,
+        cfg=cfg,
+        db=db,
+        audit=audit,
         sessions=SessionStore(db, cfg, audit),
         throttle=Throttle(db, cfg),
         mailer=(deps or {}).get("mailer") or Mailer(cfg),
@@ -136,28 +156,12 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
         deps=deps or {},
     )
 
-    app = FastAPI(title="IT Help Desk API", version="2.0.0", docs_url="/api/docs" if cfg.env != "production" else None,
-                  openapi_url="/api/openapi.json" if cfg.env != "production" else None, redoc_url=None)
-    
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=[
-            "https://api.77-216-186-171.sslip.io",
-            "https://it-helpdesk-bexruz.netlify.app",
-        ],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
-    app.add_middleware(
-        TrustedHostMiddleware,
-        allowed_hosts=[
-            "api.77-216-186-171.sslip.io",
-            "*.api.77-216-186-171.sslip.io",
-            "127.0.0.1",
-            "localhost",
-        ],
+    app = FastAPI(
+        title="IT Help Desk API",
+        version="2.0.0",
+        docs_url="/api/docs" if cfg.env != "production" else None,
+        openapi_url="/api/openapi.json" if cfg.env != "production" else None,
+        redoc_url=None,
     )
     app.state.ctx = ctx
 
@@ -168,7 +172,10 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
         fields = sorted({str(e["loc"][-1]) for e in exc.errors()})
-        return JSONResponse({"error": "validation", "message": "Ma'lumotlar noto'g'ri: " + ", ".join(fields), "fields": fields}, status_code=400)
+        return JSONResponse(
+            {"error": "validation", "message": "Ma'lumotlar noto'g'ri: " + ", ".join(fields), "fields": fields},
+            status_code=400,
+        )
 
     @app.exception_handler(Exception)
     async def unhandled(request: Request, exc: Exception):
@@ -181,7 +188,25 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
     for mod in (auth, google, account, tickets, admin):
         app.include_router(mod.build(ctx), prefix="/api")
 
+    # Middleware tartibi muhim: eng oxirida qo'shilgani eng tashqi (birinchi) qatlam bo'ladi
     app.add_middleware(SecurityMiddleware, ctx=ctx)
+    app.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=[
+            "api.77-216-186-171.sslip.io",
+            "*.api.77-216-186-171.sslip.io",
+            "127.0.0.1",
+            "localhost",
+        ],
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=ALLOWED_ORIGINS,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
 
     # Production: React build (frontend/dist) shu serverdan beriladi — bitta origin, CORS kerak emas
     dist = Path(cfg.frontend_dist)

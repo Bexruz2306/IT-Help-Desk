@@ -1,5 +1,5 @@
 """B1–B4: server tomonidagi sessiyalar (o'z kodimizda).
- B1  cookie: HttpOnly, Secure, SameSite=Lax, Path=/
+ B1  cookie: HttpOnly, Secure, SameSite=None, Path=/
  B2  muvaffaqiyatli kirishdan keyin regenerate() — yangi ID (session fixation'ga qarshi)
  B3  harakatsizlik (idle) va absolyut muddat bo'yicha tugash
  B4  logout serverda sessiya yozuvini o'chiradi; destroy_all_for_user() — barcha qurilmalardan chiqish

@@ -1,6 +1,8 @@
 // API klient. Sessiya — HttpOnly cookie (JavaScript uni o'qiy olmaydi), shuning uchun token
 // localStorage'da saqlanmaydi. Holatni o'zgartiruvchi har bir so'rovga CSRF token sarlavhasi qo'shiladi.
 
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.77-216-186-171.sslip.io/api').replace(/\/$/, '');
+
 let csrfToken = null;
 let onUnauthenticated = null;
 
@@ -17,34 +19,56 @@ export class ApiError extends Error {
 }
 
 async function refreshCsrf() {
-  const r = await fetch('/api/auth/me', { credentials: 'same-origin' });
+  const r = await fetch(`${API_BASE}/auth/me`, {
+    credentials: 'include',
+    headers: { Accept: 'application/json' },
+  });
   const d = await r.json().catch(() => ({}));
   csrfToken = d.csrf || null;
+  return csrfToken;
 }
 
 export async function api(path, { method = 'GET', body } = {}) {
-  const opts = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const opts = {
+    method,
+    credentials: 'include',
+    headers: { Accept: 'application/json' },
+  };
+
   if (method !== 'GET') {
     opts.headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(body ?? {});
     if (!csrfToken) await refreshCsrf();
     opts.headers['X-CSRF-Token'] = csrfToken || '';
   }
-  let res = await fetch(`/api${path}`, opts);
+
+  let res = await fetch(`${API_BASE}${normalizedPath}`, opts);
+
   if (res.status === 403 && method !== 'GET') {
-    // Sessiya yangilangan bo'lsa (masalan, boshqa tabda kirilgan) — token qayta olinib bir marta takrorlanadi
+    // Sessiya yangilangan bo'lsa — yangi CSRF token olinib so'rov bir marta qayta yuboriladi
     const b = await res.clone().json().catch(() => ({}));
     if (b.error === 'csrf') {
       await refreshCsrf();
       opts.headers['X-CSRF-Token'] = csrfToken || '';
-      res = await fetch(`/api${path}`, opts);
+      res = await fetch(`${API_BASE}${normalizedPath}`, opts);
     }
   }
+
   const data = await res.json().catch(() => ({}));
+
+  // Har qanday javobda yangi csrf token kelsa, xotiradagini yangilab qo'yamiz
+  if (data && typeof data === 'object' && data.csrf) {
+    csrfToken = data.csrf;
+  }
+
   if (!res.ok) {
-    if (res.status === 401 && data.error === 'unauthenticated' && onUnauthenticated) onUnauthenticated(data);
+    if (res.status === 401 && data.error === 'unauthenticated' && onUnauthenticated) {
+      onUnauthenticated(data);
+    }
     throw new ApiError(res.status, data);
   }
+
   return data;
 }
 
