@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { del, get, patch, post } from '../api';
 import { useAuth } from '../auth';
-import { ago, Alert, device, ErrorAlert, fmt, Loading, Modal, PageHead, ResultBadge, StrengthBar, useLoad, useToast } from '../ui';
+import { ago, Alert, device, ErrorAlert, fmt, Loading, Modal, PageHead, PasswordInput, ResultBadge, StrengthBar, useLoad, useToast } from '../ui';
 
 export default function Account() {
   const { user, impersonator, googleEnabled } = useAuth();
@@ -75,9 +75,9 @@ function Password() {
     <Section title={user.hasPassword ? "Parolni o'zgartirish" : "Parol o'rnatish"} icon="🔑">
       <ErrorAlert error={error} />
       <form onSubmit={save}>
-        {user.hasPassword && <div className="field"><label>Joriy parol</label><input type="password" autoComplete="current-password" required value={f.currentPassword} onChange={(e) => setF({ ...f, currentPassword: e.target.value })} /></div>}
-        <div className="field"><label>Yangi parol</label><input type="password" autoComplete="new-password" required value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /><StrengthBar pw={f.password} /></div>
-        <div className="field"><label>Takrorlang</label><input type="password" autoComplete="new-password" required value={f.password2} onChange={(e) => setF({ ...f, password2: e.target.value })} /></div>
+        {user.hasPassword && <div className="field"><label>Joriy parol</label><PasswordInput autoComplete="current-password" required value={f.currentPassword} onChange={(e) => setF({ ...f, currentPassword: e.target.value })} /></div>}
+        <div className="field"><label>Yangi parol</label><PasswordInput autoComplete="new-password" required value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /><StrengthBar pw={f.password} /></div>
+        <div className="field"><label>Takrorlang</label><PasswordInput autoComplete="new-password" required value={f.password2} onChange={(e) => setF({ ...f, password2: e.target.value })} /></div>
         <button className="btn sm">Saqlash</button>
         <p className="small muted" style={{ marginBottom: 0 }}>Parol o'zgarganda boshqa qurilmalardagi barcha sessiyalar yopiladi.</p>
       </form>

@@ -73,6 +73,16 @@ input, select, textarea {
   transition: border-color .15s, box-shadow .15s;
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, .14); }
+.password-input-wrap { position: relative; display: flex; align-items: center; }
+.password-input-wrap input { padding-right: 2.8rem; }
+.password-visibility {
+  position: absolute; right: .45rem; display: grid; place-items: center;
+  width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 7px;
+  color: var(--muted); background: transparent; cursor: pointer;
+}
+.password-visibility:hover { color: var(--text); background: var(--surface-2); }
+.password-visibility:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.password-visibility svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 textarea { resize: vertical; min-height: 110px; }
 .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
 .row.between { justify-content: space-between; }

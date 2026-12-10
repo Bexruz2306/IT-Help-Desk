@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { del, get, post } from '../api';
 import { useAuth } from '../auth';
-import { ago, Alert, device, ErrorAlert, fmt, initials, Loading, Modal, PageHead, ResultBadge, useLoad, useToast } from '../ui';
+import { ago, Alert, device, ErrorAlert, fmt, initials, Loading, Modal, PageHead, PasswordInput, ResultBadge, useLoad, useToast } from '../ui';
 
 export function AdminUsers() {
   const [q, setQ] = useState('');
@@ -126,7 +126,7 @@ function ImpersonateModal({ target, onClose, onDone }) {
       <div className="field"><label>Sabab</label><input autoFocus value={f.reason} maxLength={300} onChange={(e) => setF({ ...f, reason: e.target.value })} placeholder="Masalan: Tiket #12 dagi muammoni qayta ko'rish" /></div>
       {needTotp
         ? <div className="field"><label>Sizning 2FA kodingiz</label><input className="code-input" inputMode="numeric" maxLength={6} value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.replace(/\D/g, '') })} /></div>
-        : <div className="field"><label>Sizning parolingiz (qayta tasdiqlash)</label><input type="password" autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>}
+        : <div className="field"><label>Sizning parolingiz (qayta tasdiqlash)</label><PasswordInput autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>}
     </Modal>
   );
 }

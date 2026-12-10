@@ -25,6 +25,36 @@ export const StatusBadge = ({ s }) => <span className={`badge b-${s}`}>{STATUS[s
 export const PriorityBadge = ({ p }) => <span className={`badge plain p-${p}`}>{PRIORITY[p] || p}</span>;
 export const ResultBadge = ({ r }) => <span className={`badge r-${r}`}>{RESULT[r] || r}</span>;
 
+export function PasswordInput({ className = '', ...props }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="password-input-wrap">
+      <input {...props} className={className} type={visible ? 'text' : 'password'} />
+      <button
+        type="button"
+        className="password-visibility"
+        aria-label={visible ? 'Parolni yashirish' : 'Parolni ko‘rsatish'}
+        aria-pressed={visible}
+        onClick={() => setVisible((v) => !v)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {visible ? (
+            <>
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+              <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a13 13 0 0 1-3.1 3.8M6.6 6.6C3.7 8.2 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4.1-.8" />
+            </>
+          ) : (
+            <>
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </>
+          )}
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export function Alert({ type = 'error', children }) {
   if (!children) return null;
   const icon = { error: '⛔', success: '✅', info: 'ℹ️', warning: '⚠️' }[type];

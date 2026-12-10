@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { get, post } from '../api';
 import { useAuth } from '../auth';
-import { Alert, ErrorAlert, StrengthBar } from '../ui';
+import { Alert, ErrorAlert, PasswordInput, StrengthBar } from '../ui';
 
 const GOOGLE_ERRORS = {
   state_mismatch: "Xavfsizlik tekshiruvi (state) muvaffaqiyatsiz. Qaytadan urinib ko'ring.",
@@ -99,7 +99,7 @@ function LoginForm({ next, onDone, switchTab }) {
         <input id="email" type="email" autoComplete="username" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="siz@kompaniya.uz" /></div>
       <div className="field">
         <div className="row between"><label htmlFor="password">Parol</label><Link className="small" to="/forgot-password">Parolni unutdingizmi?</Link></div>
-        <input id="password" type="password" autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="••••••••••" /></div>
+        <PasswordInput id="password" autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="••••••••••" /></div>
       <button className="btn block" disabled={busy}>{busy ? <span className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} /> : 'Kirish'}</button>
     </form>
   );
@@ -133,8 +133,8 @@ function RegisterForm({ switchTab }) {
       <ErrorAlert error={error} />
       <div className="field"><label htmlFor="name">Ism familiya</label><input id="name" required minLength={2} maxLength={80} value={form.displayName} onChange={set('displayName')} placeholder="Ali Valiyev" autoComplete="name" /></div>
       <div className="field"><label htmlFor="remail">Email</label><input id="remail" type="email" required value={form.email} onChange={set('email')} placeholder="siz@kompaniya.uz" autoComplete="email" /></div>
-      <div className="field"><label htmlFor="rpw">Parol</label><input id="rpw" type="password" required value={form.password} onChange={set('password')} autoComplete="new-password" /><StrengthBar pw={form.password} /></div>
-      <div className="field"><label htmlFor="rpw2">Parolni takrorlang</label><input id="rpw2" type="password" required value={form.password2} onChange={set('password2')} autoComplete="new-password" />
+      <div className="field"><label htmlFor="rpw">Parol</label><PasswordInput id="rpw" required value={form.password} onChange={set('password')} autoComplete="new-password" /><StrengthBar pw={form.password} /></div>
+      <div className="field"><label htmlFor="rpw2">Parolni takrorlang</label><PasswordInput id="rpw2" required value={form.password2} onChange={set('password2')} autoComplete="new-password" />
         {form.password2 && form.password !== form.password2 && <span className="hint" style={{ color: 'var(--danger)' }}>Parollar mos emas</span>}</div>
       <button className="btn block" disabled={busy}>{busy ? 'Yuborilmoqda…' : "Ro'yxatdan o'tish"}</button>
     </form>
@@ -254,8 +254,8 @@ export function ResetPasswordPage() {
       {done && <><Alert type="success">Parol yangilandi. Barcha qurilmalardagi eski sessiyalar yopildi.</Alert><Link className="btn block" to="/login">Kirish</Link></>}
       {valid && !done && (
         <form onSubmit={submit}>
-          <div className="field"><label>Yangi parol</label><input type="password" required autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /><StrengthBar pw={form.password} /></div>
-          <div className="field"><label>Takrorlang</label><input type="password" required autoComplete="new-password" value={form.password2} onChange={(e) => setForm({ ...form, password2: e.target.value })} /></div>
+          <div className="field"><label>Yangi parol</label><PasswordInput required autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /><StrengthBar pw={form.password} /></div>
+          <div className="field"><label>Takrorlang</label><PasswordInput required autoComplete="new-password" value={form.password2} onChange={(e) => setForm({ ...form, password2: e.target.value })} /></div>
           <button className="btn block">Saqlash</button>
         </form>
       )}
@@ -284,7 +284,7 @@ export function LinkGooglePage() {
       {info && (
         <form onSubmit={submit}>
           <Alert type="info"><b>{info.email}</b> bilan hisob allaqachon mavjud. Bu siz ekanligingizni tasdiqlash uchun mavjud hisob parolini kiriting — shundan keyin Google akkaunt bog'lanadi.</Alert>
-          <div className="field"><label>Mavjud hisob paroli</label><input type="password" required autoFocus value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
+          <div className="field"><label>Mavjud hisob paroli</label><PasswordInput required autoFocus value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
           {info.needTotp && <div className="field"><label>2FA kodi</label><input className="code-input" maxLength={6} value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.replace(/\D/g, '') })} /></div>}
           <button className="btn block">Tasdiqlash va bog'lash</button>
         </form>
