@@ -141,16 +141,24 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
     
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["https://api.77-216-186-171.sslip.io","https://it-helpdesk-bexruz.netlify.app/"],
+        allow_origins=[
+            "https://api.77-216-186-171.sslip.io",
+            "https://it-helpdesk-bexruz.netlify.app",
+        ],
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
-)
+    )
 
     app.add_middleware(
         TrustedHostMiddleware,
-        allowed_hosts=["api.77-216-186-171.sslip.io", "*.api.77-216-186-171.sslip.io"],
-)
+        allowed_hosts=[
+            "api.77-216-186-171.sslip.io",
+            "*.api.77-216-186-171.sslip.io",
+            "127.0.0.1",
+            "localhost",
+        ],
+    )
     app.state.ctx = ctx
 
     @app.exception_handler(ApiError)
