@@ -1,7 +1,7 @@
 // API klient. Sessiya — HttpOnly cookie (JavaScript uni o'qiy olmaydi), shuning uchun token
 // localStorage'da saqlanmaydi. Holatni o'zgartiruvchi har bir so'rovga CSRF token sarlavhasi qo'shiladi.
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://api.77-216-186-171.sslip.io/api').replace(/\/$/, '');
+const API_BASE = '/api';
 
 let csrfToken = null;
 let onUnauthenticated = null;

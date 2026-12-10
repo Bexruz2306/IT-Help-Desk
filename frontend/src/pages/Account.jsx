@@ -180,7 +180,7 @@ function Google({ enabled }) {
       {user.googleLinked ? (
         <button className="btn secondary sm" onClick={unlink}>Google'ni uzish</button>
       ) : enabled ? (
-        <a className="btn secondary sm" href="https://api.77-216-186-171.sslip.io/api/auth/google?mode=link">Google akkauntini bog'lash</a>
+        <a className="btn secondary sm" href="/api/auth/google?mode=link">Google akkauntini bog'lash</a>
       ) : (
         <p className="muted small" style={{ margin: 0 }}>Google OAuth serverda sozlanmagan (.env → GOOGLE_CLIENT_ID).</p>
       )}
