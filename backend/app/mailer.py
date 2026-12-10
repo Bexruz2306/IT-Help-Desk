@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import re
 import smtplib
+import ssl
 import threading
 import time
 from email.message import EmailMessage
@@ -39,13 +40,23 @@ class Mailer:
         print(f"[mail] Xat {f} fayliga yozildi (SMTP sozlanmagan)")
 
     def _smtp_send(self, msg: EmailMessage) -> None:
+        port = int(self.cfg.smtp_port or 587)
+        context = ssl.create_default_context()
         try:
-            with smtplib.SMTP(self.cfg.smtp_host, self.cfg.smtp_port, timeout=15) as s:
-                s.starttls()
-                if self.cfg.smtp_user:
-                    s.login(self.cfg.smtp_user, self.cfg.smtp_pass)
-                s.send_message(msg)
+            if port == 465:
+                with smtplib.SMTP_SSL(self.cfg.smtp_host, port, timeout=20, context=context) as s:
+                    if self.cfg.smtp_user:
+                        s.login(self.cfg.smtp_user, self.cfg.smtp_pass)
+                    s.send_message(msg)
+            else:
+                with smtplib.SMTP(self.cfg.smtp_host, port, timeout=20) as s:
+                    s.ehlo()
+                    s.starttls(context=context)
+                    s.ehlo()
+                    if self.cfg.smtp_user:
+                        s.login(self.cfg.smtp_user, self.cfg.smtp_pass)
+                    s.send_message(msg)
             log.info("[mail] yuborildi: %s", msg["Subject"])
         except Exception as e:  # noqa: BLE001 — xato so'rovga o'tmasligi kerak
             # Xat matni (tokenli havola) va SMTP paroli jurnalga yozilmaydi (D2)
-            log.error("[mail] yuborilmadi (%s): %s", type(e).__name__, msg["Subject"])
+            log.error("[mail] yuborilmadi (%s): %s | Sabab: %s", type(e).__name__, msg["Subject"], e)
