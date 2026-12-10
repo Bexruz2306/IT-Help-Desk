@@ -29,18 +29,6 @@ UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["https://api.77-216-186-171.sslip.io","https://it-helpdesk-bexruz.netlify.app/"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=["api.77-216-186-171.sslip.io", "*.api.77-216-186-171.sslip.io"],
-)
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
     "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
@@ -150,6 +138,19 @@ def create_app(cfg: Config | None = None, db: Database | None = None, deps: dict
 
     app = FastAPI(title="IT Help Desk API", version="2.0.0", docs_url="/api/docs" if cfg.env != "production" else None,
                   openapi_url="/api/openapi.json" if cfg.env != "production" else None, redoc_url=None)
+    
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["https://api.77-216-186-171.sslip.io","https://it-helpdesk-bexruz.netlify.app/"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+)
+
+    app.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=["api.77-216-186-171.sslip.io", "*.api.77-216-186-171.sslip.io"],
+)
     app.state.ctx = ctx
 
     @app.exception_handler(ApiError)
