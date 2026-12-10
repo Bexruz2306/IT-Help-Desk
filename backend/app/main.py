@@ -24,10 +24,24 @@ from .security.crypto import random_token, safe_equal
 from .security.proxy import forwarded_client_ip, verify_netlify_signature
 from .security.session import SessionStore
 from .security.throttle import Throttle
-
+from midlayer import S
 log = logging.getLogger("helpdesk")
 UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://api.77-216-186-171.sslip.io","https://it-helpdesk-bexruz.netlify.app/"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["api.77-216-186-171.sslip.io", "*.api.77-216-186-171.sslip.io"],
+)
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
     "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
