@@ -1,22 +1,30 @@
 #!/usr/bin/env bash
 # IT Help Desk backend — Contabo VPS (Ubuntu 24.04) ga birinchi marta o'rnatish.
 #
-#   sudo bash setup.sh <api-domen> <sayt-manzili>
+#   sudo bash setup.sh <api-domen> <sayt-manzili> [--set-demo-password]
 #   misol: sudo bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app
 #
 # Nima qiladi:
 #   1) Python 3.12, git, sqlite3, Caddy (HTTPS uchun) o'rnatadi; faqat 22, 80, 443 portlar ochiq qoladi
 #   2) kodni /opt/it-helpdesk ga yuklaydi, alohida "helpdesk" tizim foydalanuvchisi nomidan ishlaydi
-#   3) /etc/it-helpdesk/backend.env yaratadi: APP_SECRET, NETLIFY_PROXY_SECRET, demo parol avtomatik
+#   3) /etc/it-helpdesk/backend.env yaratadi: APP_SECRET, NETLIFY_PROXY_SECRET, demo parol
 #   4) systemd servis (server qayta yuklansa ham backend o'zi ko'tariladi) + Caddy + kunlik zaxira nusxa
 #
-# Qayta ishga tushirish xavfsiz: mavjud .env va baza o'zgartirilmaydi.
+# Oddiy qayta ishga tushirishda mavjud .env va demo parollari o'zgarmaydi.
+# --set-demo-password berilsa, demo akkauntlarning paroli so'ralgan qiymatga almashtiriladi.
 set -euo pipefail
 
 API_DOMAIN="${1:-}"
 SITE_URL="${2:-}"
+SET_DEMO_PASSWORD=0
+if [[ "${3:-}" == "--set-demo-password" && $# -eq 3 ]]; then
+  SET_DEMO_PASSWORD=1
+elif [[ $# -gt 2 ]]; then
+  echo "Qo'shimcha parametr: --set-demo-password"
+  exit 1
+fi
 if [[ -z "$API_DOMAIN" || -z "$SITE_URL" ]]; then
-  echo "Foydalanish: sudo bash setup.sh <api-domen> <sayt-manzili>"
+  echo "Foydalanish: sudo bash setup.sh <api-domen> <sayt-manzili> [--set-demo-password]"
   echo "Misol:       sudo bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app"
   exit 1
 fi
@@ -111,8 +119,43 @@ fi
 chown root:"$APP_USER" "$ENV_FILE"
 chmod 640 "$ENV_FILE"
 
+if [[ $SET_DEMO_PASSWORD -eq 1 ]]; then
+  read -r -s -p "Barcha demo akkauntlar uchun yangi parol: " DEMO_PW
+  echo
+  read -r -s -p "Parolni qayta kiriting: " DEMO_PW_CONFIRM
+  echo
+  [[ -n "$DEMO_PW" && "$DEMO_PW" == "$DEMO_PW_CONFIRM" ]] || {
+    echo "Parollar bo'sh bo'lmasligi va bir xil kiritilishi kerak"
+    exit 1
+  }
+  [[ "$DEMO_PW" =~ ^[A-Za-z0-9._-]+$ ]] || {
+    echo "Parolda faqat lotin harflari, raqamlar, nuqta, pastki chiziq va tire ishlating"
+    exit 1
+  }
+  if ! (cd "$APP_DIR/backend" && SEED_DEMO_PASSWORD="$DEMO_PW" .venv/bin/python -c \
+    'import os, sys; from app.security.password import check_password_policy; errors = check_password_policy(os.environ["SEED_DEMO_PASSWORD"]); print("; ".join(errors) if errors else ""); sys.exit(bool(errors))' \
+    2>&1); then
+    echo "Parol loyiha siyosatiga mos kelmadi"
+    exit 1
+  fi
+  SEED_DEMO_PASSWORD="$DEMO_PW" python3 - "$ENV_FILE" <<'PY'
+import os
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+lines = path.read_text().splitlines()
+key = "SEED_DEMO_PASSWORD="
+matches = [i for i, line in enumerate(lines) if line.startswith(key)]
+if len(matches) != 1:
+    raise SystemExit("backend.env ichida SEED_DEMO_PASSWORD qatori topilmadi yoki takrorlangan")
+lines[matches[0]] = key + os.environ["SEED_DEMO_PASSWORD"]
+path.write_text("\n".join(lines) + "\n")
+PY
+fi
+
 step "6/7 Baza (rollar + demo foydalanuvchilar) va systemd servis"
-( set -a; . "$ENV_FILE"; set +a; cd "$APP_DIR/backend"; sudo -E -u "$APP_USER" .venv/bin/python -m app.seed )
+( set -a; . "$ENV_FILE"; set +a; if [[ $SET_DEMO_PASSWORD -eq 1 ]]; then export SEED_DEMO_RESET_PASSWORDS=1; fi; cd "$APP_DIR/backend"; sudo -E -u "$APP_USER" .venv/bin/python -m app.seed )
 install -m 644 "$APP_DIR/deploy/contabo/it-helpdesk.service" /etc/systemd/system/it-helpdesk.service
 install -m 755 "$APP_DIR/deploy/contabo/backup.sh" /etc/cron.daily/it-helpdesk-backup
 systemctl daemon-reload
@@ -145,9 +188,11 @@ echo
 echo "------------------------------------------------------------------"
 echo " Netlify -> Site configuration -> Environment variables (Scopes: Runtime ✓):"
 echo "   NETLIFY_PROXY_SECRET = $(grep '^NETLIFY_PROXY_SECRET=' "$ENV_FILE" | cut -d= -f2-)"
-if [[ $NEW_ENV -eq 1 ]]; then
+if [[ $NEW_ENV -eq 1 && $SET_DEMO_PASSWORD -eq 0 ]]; then
   echo " Demo foydalanuvchilar paroli (admin@helpdesk.local va boshqalar):"
   echo "   $DEMO_PW"
+elif [[ $SET_DEMO_PASSWORD -eq 1 ]]; then
+  echo " Demo akkauntlar paroli kiritgan qiymatingizga yangilandi."
 fi
 echo " Google kalitlari / SMTP:  sudo nano $ENV_FILE  &&  sudo systemctl restart it-helpdesk"
 echo " Tekshirish:  https://$API_DOMAIN/api/health  -> {\"ok\":true}"

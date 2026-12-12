@@ -61,9 +61,10 @@ Repozitoriydagi fayllar:
    curl -fsSLO https://raw.githubusercontent.com/Bexruz2306/IT-Help-Desk/main/deploy/contabo/setup.sh
    bash setup.sh api.77-216-186-171.sslip.io https://it-helpdesk-bexruz.netlify.app
    ```
-   **Muhim:** skript oxirida chiqadigan ikki qiymatni saqlab qo‘ying:
+   **Muhim:** odatiy o‘rnatishda skript oxirida chiqadigan ikki qiymatni saqlab qo‘ying:
    - `NETLIFY_PROXY_SECRET` (3-qadamda Netlify’ga qo‘yiladi);
    - demo foydalanuvchilar paroli.
+   Demo akkauntlarning barchasiga o‘zingiz tanlagan parolni o‘rnatish yoki keyin almashtirish uchun `setup.sh`ga `--set-demo-password` qo‘shing. Parol terminalda yashirin kiritiladi va repozitoriyga yozilmaydi; bu parametr mavjud demo akkauntlarning parolini va sessiyalarini ham yangilaydi.
 4. Repozitoriy private bo‘lsa: GitHub → Settings → Developer settings → **Fine-grained token** (faqat shu repo, *Contents: Read*) yarating va shunday ishga tushiring:
    `REPO=https://<TOKEN>@github.com/Bexruz2306/IT-Help-Desk.git bash setup.sh ...`
 5. Tekshiring:

@@ -21,7 +21,7 @@ USERS = [
 ]
 
 
-def seed_demo(db: Database, password: str, cost: int = 12) -> dict[str, int]:
+def seed_demo(db: Database, password: str, cost: int = 12, *, reset_existing_passwords: bool = False) -> dict[str, int]:
     h = hash_password(password, cost)
     n = int(time.time() * 1000)
     ids: dict[str, int] = {}
@@ -29,6 +29,12 @@ def seed_demo(db: Database, password: str, cost: int = 12) -> dict[str, int]:
         for email, name, roles in USERS:
             ex = db.get("SELECT id FROM users WHERE email = ?", email)
             if ex:
+                if reset_existing_passwords:
+                    db.run(
+                        "UPDATE users SET password_hash = ?, password_changed_at = ? WHERE id = ?",
+                        h, n, ex["id"],
+                    )
+                    db.run("DELETE FROM sessions WHERE user_id = ?", ex["id"])
                 ids[email] = ex["id"]
                 continue
             uid = db.run(
@@ -58,7 +64,12 @@ def main() -> None:
     errs = check_password_policy(password)
     if errs:
         raise SystemExit(f"SEED_DEMO_PASSWORD siyosatga mos emas: {'; '.join(errs)}")
-    seed_demo(db, password, cfg.bcrypt_cost)
+    seed_demo(
+        db,
+        password,
+        cfg.bcrypt_cost,
+        reset_existing_passwords=os.getenv("SEED_DEMO_RESET_PASSWORDS") == "1",
+    )
     print("Demo foydalanuvchilar: admin@, senior@, tech1@, tech2@, user1@, user2@ (helpdesk.local)")
     if not os.getenv("SEED_DEMO_PASSWORD"):
         print(f"Yaratilgan parol (faqat bir marta ko'rsatiladi): {password}")

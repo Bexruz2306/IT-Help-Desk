@@ -8,11 +8,13 @@ import time
 import pytest
 
 from app.audit import redact
+from app.db import Database
 from app.security import totp as T
 from app.security.crypto import b64url, decrypt, encrypt, sha256_b64url
 from app.security.google_oidc import IdTokenError, create_pkce_pair, verify_id_token
 from app.security.password import check_password_policy, hash_password, verify_password
 from app.security.redirect import safe_next
+from app.seed import seed_demo
 from conftest import CLIENT_ID, FakeJwks, google_claims, sign_id_token
 
 RFC_KEY = b"12345678901234567890"
@@ -55,6 +57,22 @@ class TestPassword:
             assert check_password_policy(bad), bad
         assert check_password_policy("alisher.valiyev-2026", email="alisher.valiyev@mail.uz")
         assert check_password_policy("Mustahkam-Ot-Yugurdi-7") == []
+
+
+def test_seed_demo_password_reset_updates_only_on_request():
+    db = Database(":memory:")
+    ids = seed_demo(db, "Old-Demo-Password-1", 4)
+    seed_demo(db, "Ignored-Demo-Password-1", 4)
+    unchanged = db.get("SELECT password_hash FROM users WHERE id = ?", ids["admin@helpdesk.local"])
+    assert verify_password("Old-Demo-Password-1", unchanged["password_hash"])
+
+    seed_demo(db, "New-Demo-Password-2", 4, reset_existing_passwords=True)
+
+    for user_id in ids.values():
+        user = db.get("SELECT password_hash FROM users WHERE id = ?", user_id)
+        assert verify_password("New-Demo-Password-2", user["password_hash"])
+        assert not verify_password("Old-Demo-Password-1", user["password_hash"])
+    db.close()
 
 
 @pytest.mark.parametrize("inp,out", [
