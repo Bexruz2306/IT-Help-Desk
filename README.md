@@ -12,6 +12,11 @@ Talaba: Baxranov B., guruh AMIT-KUN-AX-UZ-2402.
 | Backend | Python 3.12, **FastAPI**, SQLite (`sqlite3`), bcrypt, cryptography |
 | Frontend | **React 19** + Vite, React Router |
 
+## 🎬 Demo Video, Hisobot va Jonli Sayt
+
+- ▶️ **[Demo videoni ko‘rish (MP4)](https://github.com/Bexruz2306/IT-Help-Desk/releases/tag/v1.0)**
+- 📄 **[Loyiha hisoboti (PDF)](docs/IT_Help_Desk_hisobot.pdf)**
+- 🌐 **Jonli sayt:** https://it-helpdesk-bexruz.netlify.app
 Tayyor auth-servislar (Firebase Auth, Auth0, Clerk, Authlib, FastAPI-Users) **ishlatilmagan**: sessiyalar, CSRF, OAuth 2.0 + PKCE, id_token tekshiruvi, TOTP, RBAC/ABAC — barchasi loyiha kodida.
 
 ## Arxitektura
