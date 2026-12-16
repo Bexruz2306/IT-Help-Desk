@@ -151,3 +151,10 @@ docs/                hisobot uchun materiallar
 ```
 
 > Loyihaning birinchi versiyasi Node.js/Express’da yozilgan edi (git tarixida saqlangan); keyin backend Python/FastAPI’ga, frontend React’ga ko‘chirildi.
+
+
+
+
+##  Hisobot va Demo Video
+- **Loyiha hisoboti (PDF):** [IT_Help_Desk_hisobot.pdf](docs/IT_Help_Desk_hisobot.pdf)
+- **Demo video:** [demo_video.mp4](docs/demo_video.mp4)
